@@ -1,0 +1,42 @@
+# Weekly read-only keep-alive for the Supabase project "Real Estate Management System".
+# Supabase pauses free projects after a period of inactivity; one lightweight
+# REST select per week keeps it active. No writes, no schema changes.
+# Requires repository secrets: SUPABASE_URL, SUPABASE_ANON_KEY.
+name: Supabase keep-alive
+
+on:
+  schedule:
+    - cron: '0 9 * * 1' # Mondays 09:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  keepalive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Read-only REST select (limit=1)
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          set -euo pipefail
+          if [ -z "${SUPABASE_URL}" ] || [ -z "${SUPABASE_ANON_KEY}" ]; then
+            echo "Missing SUPABASE_URL or SUPABASE_ANON_KEY secret."
+            exit 1
+          fi
+          if status=$(curl -sS --fail-with-body -o /dev/null -w '%{http_code}' --max-time 30 \
+            -X GET "${SUPABASE_URL%/}/rest/v1/affiliate_links?select=id&limit=1" \
+            -H "apikey: ${SUPABASE_ANON_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_ANON_KEY}" \
+            -H "Accept: application/json"); then
+            echo "HTTP status: ${status}"
+            echo "Supabase keep-alive request succeeded."
+          else
+            rc=$?
+            echo "HTTP status: ${status:-000}"
+            echo "Supabase keep-alive request failed (curl exit code ${rc})."
+            exit 1
+          fi
