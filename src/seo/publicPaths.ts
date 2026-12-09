@@ -10,6 +10,7 @@ export const PUBLIC_PATHS = [
   '/guides/maintenance-log-template',
   '/guides/tenant-records',
   '/guides/property-management-for-letting-agents',
+  '/guides/landlord-register-england',
 ] as const;
 
 export type PublicPath = (typeof PUBLIC_PATHS)[number];

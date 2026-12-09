@@ -6,6 +6,8 @@ import { ADS_ENABLED } from '../../lib/adsConfig';
 import { LOGO_PATH } from '../../seo/site';
 import { GuideArticle } from './guidePages';
 import { DisclaimerPage, FaqPage, PrivacyPage, TermsPage } from './legalPages';
+import { RegisterPrepCard } from './RegisterPrepCard';
+import { registerPrepCheckerHref } from './registerPrep';
 import { GUIDES } from '../../seo/guides';
 
 /**
@@ -201,7 +203,7 @@ function HomeBody({ signedIn }: { signedIn: boolean }) {
         </p>
       </section>
 
-      <LandlordGuides />
+      <LandlordGuides placement="home" />
     </>
   );
 }
@@ -317,12 +319,12 @@ function WelcomeBody({ signedIn }: { signedIn: boolean }) {
         </p>
       </section>
 
-      <LandlordGuides />
+      <LandlordGuides placement="welcome" />
     </>
   );
 }
 
-function LandlordGuides() {
+function LandlordGuides({ placement }: { placement: 'home' | 'welcome' }) {
   return (
     <section className="mt-8 bg-white rounded-xl shadow-sm border border-gray-200 p-8">
       <h2 id="landlord-guides" className="text-2xl font-semibold text-gray-900">
@@ -337,6 +339,7 @@ function LandlordGuides() {
           ))}
         </ul>
       </nav>
+      <RegisterPrepCard placement={placement} />
     </section>
   );
 }
@@ -359,6 +362,15 @@ function PublicFooter() {
             {guide.title}
           </a>
         ))}
+        {/* COPY: guides nav checker link */}
+        <a
+          href={registerPrepCheckerHref('guides-nav')}
+          className={guideLink}
+          target="_blank"
+          rel="noopener"
+        >
+          Landlord register checker
+        </a>
       </nav>
       <nav aria-labelledby="explore-other-sites" className="mt-6">
         <h2 id="explore-other-sites" className="text-sm font-medium text-gray-700">

@@ -19,6 +19,7 @@ export const SITEMAP_LASTMOD_FALLBACK: Record<string, string> = {
   '/guides/maintenance-log-template': '2026-11-26',
   '/guides/tenant-records': '2026-11-26',
   '/guides/property-management-for-letting-agents': '2026-11-26',
+  '/guides/landlord-register-england': '2026-12-09',
 };
 
 const HOME_SOURCES = [
@@ -51,6 +52,7 @@ export const SITEMAP_LASTMOD_SOURCES: Record<string, readonly string[]> = {
   '/guides/maintenance-log-template': GUIDE_SOURCES,
   '/guides/tenant-records': GUIDE_SOURCES,
   '/guides/property-management-for-letting-agents': GUIDE_SOURCES,
+  '/guides/landlord-register-england': GUIDE_SOURCES,
 };
 
 for (const path of PUBLIC_PATHS) {

@@ -77,7 +77,8 @@ export function buildRobotsTxt(): string {
   return `# Public pages are allowed by default:
 # /, /welcome, /faq, /terms, /privacy, /disclaimer,
 # /guides/track-rent-payments, /guides/maintenance-log-template,
-# /guides/tenant-records, /guides/property-management-for-letting-agents.
+# /guides/tenant-records, /guides/property-management-for-letting-agents,
+# /guides/landlord-register-england.
 # The signed-in dashboard uses /, which is also the public homepage, so / stays allowed.
 # Disallow auth, payment, checkout, and private dashboard routes.
 # There is no /dashboard or /sign-in path.

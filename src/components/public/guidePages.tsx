@@ -3,10 +3,41 @@ import { AdsterraRectangle } from '../AdsterraBanner';
 import { AdsterraNative } from '../AdsterraNative';
 import { ADS_ENABLED } from '../../lib/adsConfig';
 import { GUIDES, type Guide } from '../../seo/guides';
+import { RegisterPrepCard } from './RegisterPrepCard';
+import {
+  GOV_UK_LANDLORD_REGISTER_HREF,
+  registerPrepCheckerHref,
+  registerPrepPackHref,
+} from './registerPrep';
 
 const textLink = 'text-blue-600 hover:text-blue-700';
 const buttonClass =
   'inline-flex items-center px-4 py-2 rounded-md text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2';
+const outlineButton =
+  'inline-flex items-center px-4 py-2 rounded-md text-sm font-medium text-blue-700 bg-white border border-blue-600 hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2';
+
+const GUIDE_MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+] as const;
+
+function formatGuideDate(iso: string): string {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!match) return iso;
+  const month = GUIDE_MONTHS[Number(match[2]) - 1];
+  if (!month) return iso;
+  return `${Number(match[3])} ${month} ${match[1]}`;
+}
 
 function findGuide(path: string): Guide {
   const guide = GUIDES.find((entry) => entry.path === path);
@@ -29,10 +60,18 @@ function GuideFrame({ guide, children }: { guide: Guide; children: ReactNode }) 
         </ol>
       </nav>
       <h1 className="mt-4 text-3xl font-bold text-gray-900 font-playfair">{guide.h1}</h1>
+      {guide.dateModified ? (
+        <p className="mt-2 text-sm text-gray-500">
+          Updated <time dateTime={guide.dateModified}>{formatGuideDate(guide.dateModified)}</time>
+        </p>
+      ) : null}
       <p className="mt-3 max-w-3xl text-gray-600">
         <strong className="text-gray-900">Short answer:</strong> {guide.shortAnswer}
       </p>
       {children}
+      {guide.path !== '/guides/landlord-register-england' && (
+        <RegisterPrepCard placement={guide.path.replace('/guides/', '')} />
+      )}
     </article>
   );
 }
@@ -150,6 +189,7 @@ export function GuideArticle({ path }: { path: string }) {
   if (guide.path === '/guides/track-rent-payments') return <TrackRent guide={guide} />;
   if (guide.path === '/guides/maintenance-log-template') return <MaintenanceLog guide={guide} />;
   if (guide.path === '/guides/tenant-records') return <TenantRecords guide={guide} />;
+  if (guide.path === '/guides/landlord-register-england') return <LandlordRegister guide={guide} />;
   return <LettingAgents guide={guide} />;
 }
 
@@ -474,6 +514,176 @@ function LettingAgents({ guide }: { guide: Guide }) {
               'Weekly review in the diary',
               'Internal guide written for the team',
               'Current rules checked on GOV.UK',
+            ]}
+          />
+        </Section>
+        <Faqs guide={guide} />
+      </div>
+      <GuideAds slot={2} />
+    </GuideFrame>
+  );
+}
+
+function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a href={href} className={textLink} target="_blank" rel="noopener">
+      {children}
+    </a>
+  );
+}
+
+function LandlordRegister({ guide }: { guide: Guide }) {
+  return (
+    <GuideFrame guide={guide}>
+      {/* COPY: opening summary */}
+      <p className="mt-3 max-w-3xl text-gray-600">
+        The Renters' Rights Act 2025 requires a national register of private landlords and their rented homes in England. GOV.UK has published landlord guidance for the Register your rental property service, and registration opens region by region from 15 December 2026. This guide explains what that service is, who it covers, the dates and fee on GOV.UK, the documents to have ready, and how a LushLands account can hold the records you will need. It is general information, not legal advice, and it does not replace the GOV.UK page.
+      </p>
+      <p className="mt-6 flex flex-wrap gap-3">
+        <a
+          href={registerPrepCheckerHref('guide')}
+          className={buttonClass}
+          target="_blank"
+          rel="noopener"
+        >
+          Check if you need to register
+        </a>
+        <a href="/auth" className={outlineButton}>{guide.button}</a>
+      </p>
+      <GuideAds slot={1} />
+      <div className="mt-8 space-y-8">
+        <Section heading="What the register is">
+          {/* COPY: what the register is */}
+          <p>
+            GOV.UK describes the service as the way private landlords register themselves and each privately let property in England. The Ministry of Housing, Communities and Local Government operates it. You register with GOV.UK One Login, and you can verify your identity. If you do not have digital access, GOV.UK says you can use a paper application.
+          </p>
+          <p>
+            The published guidance for landlords is{' '}
+            <ExternalLink href={GOV_UK_LANDLORD_REGISTER_HREF}>
+              Register your rental property service: guidance for landlords
+            </ExternalLink>
+            . Read that page before you act. Dates, fees and duties can change, and this summary is not a decision about your own letting.
+          </p>
+        </Section>
+        <Section heading="Who must register">
+          {/* COPY: who must register */}
+          <p>
+            GOV.UK says you must register if you are a private landlord renting out a property in England that is currently occupied by tenants on an assured or regulated tenancy. Organisations that act as private landlords are included. During the rollout, from 15 December 2026 to 14 November 2027, you register properties that are let, or that become let in that period. GOV.UK says unoccupied properties will have to be registered later, before they are marketed or advertised.
+          </p>
+          <ul className="list-disc list-inside space-y-2">
+            <Point lead="Where landlords share a property," text="GOV.UK says each landlord registers, and one of them registers the property and invites the others." />
+            <Point lead="Companies, charities and trusts" text="register as organisation landlords. The guidance lists the details they have to provide, including a contact and, where they apply, a Companies House or charity number." />
+            <Point lead="Supported exempt accommodation" text="does not have to be registered when the tenancy falls within section 12 of the Supported Housing (Regulatory Oversight) Act 2023." />
+            <Point lead="Letting and managing agents" text="can be asked to add tenancy and safety information after the property has a registration number. GOV.UK says the landlord must start the registration and remains responsible for completing the record." />
+          </ul>
+        </Section>
+        <Section heading="When each region opens">
+          {/* COPY: regional rollout */}
+          <p>
+            GOV.UK is opening the service by region. Each region has a registration period of about three months. The end date is before midnight. The date follows the property's location, not the address where you live. You can register a property before its region's start date, including properties in more than one region at the same time, as long as none is registered after its end date.
+          </p>
+          <p>
+            The West Midlands opens on 15 December 2026, and that period ends before midnight on 14 March 2027. The East of England opens on 15 January 2027, and that period ends before midnight on 14 April 2027. The later regions, as published on GOV.UK, are below.
+          </p>
+          <DataTable
+            headers={['Region', 'Start date', 'End date (before midnight)']}
+            rows={[
+              ['West Midlands', '15 December 2026', '14 March 2027'],
+              ['East of England', '15 January 2027', '14 April 2027'],
+              ['East Midlands', '15 February 2027', '14 May 2027'],
+              ['South East', '15 March 2027', '14 June 2027'],
+              ['Yorkshire and Humberside', '15 April 2027', '14 July 2027'],
+              ['North West', '15 May 2027', '14 August 2027'],
+              ['North East', '15 June 2027', '14 September 2027'],
+              ['London', '15 July 2027', '14 October 2027'],
+              ['South West', '15 August 2027', '14 November 2027'],
+            ]}
+          />
+          <p>
+            Use the property postcode to find the council, then the region. GOV.UK links a list of regions and their local councils from the landlord guidance.
+          </p>
+        </Section>
+        <Section heading="The £65 fee">
+          {/* COPY: fee */}
+          <p>
+            GOV.UK states an annual service fee of £65 per property. The fee is not subject to VAT. You pay it when you register each property, and then annually to keep the property on the service. You are not charged for the landlord registration itself, or for updates to a landlord or property record. GOV.UK says the fee is tax-deductible and points landlords to HMRC guidance for their return.
+          </p>
+          <p>
+            During the rollout the amount you pay at registration is adjusted, so that days before 15 November 2027 are not charged. The £65 figure is the annual fee, not necessarily the first payment. GOV.UK's worked example for a property registered on 15 December 2026 is £5.34. A later example, for 25 June 2027, is £39.60. The service rounds the result down to the penny. Renewal for every property you register falls on the anniversary of the first property you registered.
+          </p>
+        </Section>
+        <Section heading="Documents to have ready">
+          {/* COPY: documents */}
+          <p>To register a property, GOV.UK says you will have to provide:</p>
+          <ul className="list-disc list-inside space-y-2">
+            <li>Property details, such as the address, the number of bedrooms and whether it is currently let</li>
+            <li>A correspondence address in England or Wales</li>
+            <li>Contact details for any managing agent, superior landlord and freeholder</li>
+          </ul>
+          <p>You are then asked for further information, which you can add at the same time or within 28 days:</p>
+          <ul className="list-disc list-inside space-y-2">
+            <li>Evidence of a gas safety certificate, if the property has a gas supply</li>
+            <li>Evidence of an electrical safety certificate</li>
+            <li>An Energy Performance Certificate</li>
+            <li>Tenancy information, including the rent</li>
+            <li>Any house in multiple occupation (HMO) licence or other licence</li>
+          </ul>
+          <p>
+            GOV.UK says a property with an HMO licence is one registration for the whole property, not one per room. If outstanding information is still missing after 28 days, the property registration may be deactivated. An active registration is required while the property is rented out. Changes, including certificates that expire, have to be updated within 28 days.
+          </p>
+        </Section>
+        <Steps guide={guide} />
+        <Section heading="Penalties described on GOV.UK">
+          {/* COPY: penalties */}
+          <p>
+            GOV.UK says you may be subject to penalties of up to £7,000 for failing to register yourself and your property, and penalties of up to £40,000 for knowingly or recklessly providing false or misleading information, or for continuing or repeated breaches of certain requirements. A local authority may enforce the rules. From 15 December 2026, tenants may be able to apply for a rent repayment order in some of those cases, and only once the registration period for the property's area has opened. Those applications are reviewed by the First-tier Tribunal. This is a summary of the published guidance, not advice on a penalty.
+          </p>
+        </Section>
+        <Section heading="A free checker, and a prep pack">
+          {/* COPY: RegisterPrep */}
+          <p>
+            If you want a short check before you read the full guidance,{' '}
+            <ExternalLink href={registerPrepCheckerHref('guide')}>
+              RegisterPrep's free checker
+            </ExternalLink>
+            {' '}asks six questions about the property, the letting and the region. It applies published rules. It is not a decision by a council or by GOV.UK.
+          </p>
+          <p>
+            RegisterPrep also sells a £29 prep pack: a checklist, document tracker and deadline planner based on the GOV.UK guidance. It does not register the property or pay the fee.{' '}
+            <ExternalLink href={registerPrepPackHref('guide-prep-pack')}>
+              See the prep pack
+            </ExternalLink>
+            .
+          </p>
+        </Section>
+        <Section heading="How LushLands can hold the records">
+          {/* COPY: LushLands records */}
+          <p>
+            LushLands Management is property management software for landlords, letting agents and property managers. You can save each property, attach the owner or tenant, record rent and follow maintenance in the same account. That is a practical place to keep the address, occupancy, rent and repair notes you will look up when you complete the GOV.UK service, next to your{' '}
+            <a className={textLink} href="/guides/tenant-records">tenant records</a>
+            {' '}and your{' '}
+            <a className={textLink} href="/guides/maintenance-log-template">maintenance log</a>
+            .
+          </p>
+          <p>
+            LushLands does not register you as a landlord, file the property on the GOV.UK service, pay the £65 fee or tell you whether you must register. You remain responsible for the rules that apply to the letting and for the information you store. Create an account or sign in when you want those records in one place.
+          </p>
+          <p>
+            <a href="/auth" className={textLink}>Keep my landlord records</a>
+          </p>
+        </Section>
+        <Section heading="Registration checklist">
+          {/* COPY: checklist */}
+          <Checklist
+            items={[
+              'Property location checked against the GOV.UK region list',
+              'Tenancy type confirmed against the published rules',
+              'Property details and a correspondence address in England or Wales gathered',
+              'Agent, superior landlord and freeholder contacts noted, where they apply',
+              'Gas, electrical and EPC evidence located, where they apply',
+              'Tenancy, rent and any licence details noted',
+              'Registration completed on GOV.UK before the region\'s end date',
+              'A reminder set for 28-day updates and for the annual renewal',
             ]}
           />
         </Section>
