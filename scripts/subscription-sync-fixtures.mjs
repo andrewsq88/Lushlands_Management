@@ -168,7 +168,7 @@ const pausedForWebhook = {
   },
 };
 const signedBySecond = stripeSign(pausedForWebhook, secondSecret);
-const matchedSecond = verifyAgainstSecrets(
+const matchedSecond = await verifyAgainstSecrets(
   signedBySecond.body,
   signedBySecond.header,
   [primarySecret, secondSecret],
@@ -177,7 +177,7 @@ const matchedSecond = verifyAgainstSecrets(
 assert(matchedSecond.verified === true, 'second signing secret was not accepted');
 assert(matchedSecond.event.type === 'customer.subscription.paused', 'paused event was not parsed');
 
-const unmatched = verifyAgainstSecrets(
+const unmatched = await verifyAgainstSecrets(
   signedBySecond.body,
   signedBySecond.header,
   [primarySecret],

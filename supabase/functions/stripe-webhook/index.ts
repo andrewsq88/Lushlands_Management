@@ -35,8 +35,10 @@ Deno.serve(async (req) => {
       throw new Error('Webhook signing secret is not configured');
     }
 
-    const verified = verifyAgainstSecrets(body, signature, secrets, (payload, sig, secret) =>
-      stripe.webhooks.constructEvent(payload, sig, secret)
+    // Deno uses Stripe's SubtleCrypto provider, which only supports the async verifier.
+    const cryptoProvider = Stripe.createSubtleCryptoProvider();
+    const verified = await verifyAgainstSecrets(body, signature, secrets, (payload, sig, secret) =>
+      stripe.webhooks.constructEventAsync(payload, sig, secret, undefined, cryptoProvider)
     );
     console.log(verificationLogLine(verified.verified));
     if (!verified.verified || !verified.event) {
