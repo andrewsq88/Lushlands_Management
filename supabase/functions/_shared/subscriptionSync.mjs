@@ -46,9 +46,9 @@ export function isSubscriptionSyncEvent(eventType) {
 
 /**
  * Try each configured signing secret. Does not log secrets or which one matched.
- * `constructEvent` throws when the signature does not match that secret.
+ * `constructEvent` may be sync or async and throws or rejects on mismatch.
  */
-export function verifyAgainstSecrets(body, signature, secrets, constructEvent) {
+export async function verifyAgainstSecrets(body, signature, secrets, constructEvent) {
   const candidates = [];
   for (const secret of secrets || []) {
     if (typeof secret === 'string' && secret.length > 0) candidates.push(secret);
@@ -56,7 +56,7 @@ export function verifyAgainstSecrets(body, signature, secrets, constructEvent) {
   if (!signature || candidates.length === 0) return { verified: false, event: null };
   for (const secret of candidates) {
     try {
-      const event = constructEvent(body, signature, secret);
+      const event = await constructEvent(body, signature, secret);
       if (event) return { verified: true, event };
     } catch {
       // Try the next configured secret.
