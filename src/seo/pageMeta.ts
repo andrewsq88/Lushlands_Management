@@ -110,6 +110,7 @@ export const TRACK_RENT_PAGE_HEAD: PageMetaValues = guidePage(GUIDES[0]);
 export const MAINTENANCE_LOG_PAGE_HEAD: PageMetaValues = guidePage(GUIDES[1]);
 export const TENANT_RECORDS_PAGE_HEAD: PageMetaValues = guidePage(GUIDES[2]);
 export const LETTING_AGENTS_PAGE_HEAD: PageMetaValues = guidePage(GUIDES[3]);
+export const LANDLORD_REGISTER_PAGE_HEAD: PageMetaValues = guidePage(GUIDES[4]);
 
 export const PUBLIC_PAGES: readonly PageMetaValues[] = [
   HOME_PAGE_HEAD,
@@ -122,6 +123,7 @@ export const PUBLIC_PAGES: readonly PageMetaValues[] = [
   MAINTENANCE_LOG_PAGE_HEAD,
   TENANT_RECORDS_PAGE_HEAD,
   LETTING_AGENTS_PAGE_HEAD,
+  LANDLORD_REGISTER_PAGE_HEAD,
 ];
 
 const pagesByPath = new Map<string, PageMetaValues>(PUBLIC_PAGES.map((entry) => [entry.path, entry]));

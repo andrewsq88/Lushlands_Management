@@ -26,6 +26,10 @@ export interface Guide {
   stepsHeading: string;
   steps: readonly GuideStep[];
   faqs: readonly GuideFaq[];
+  /** ISO date this guide was published. Defaults to GUIDE_PUBLISHED. */
+  datePublished?: string;
+  /** ISO date the guide copy last changed. Written to Article JSON-LD as dateModified. */
+  dateModified?: string;
 }
 
 export function stepSentence(step: GuideStep): string {
@@ -296,11 +300,90 @@ export const GUIDES = [
       },
     ],
   },
+  // COPY: title, description, short answer, steps and FAQs for the England landlord register guide.
+  {
+    path: '/guides/landlord-register-england',
+    title: "England's Landlord Register: What to Know",
+    description:
+      "What England's private landlord register is, who must register, the GOV.UK regional dates, the £65 fee and documents to prepare.",
+    h1: 'The private landlord register in England',
+    shortAnswer:
+      'If you privately let a home in England on an assured or regulated tenancy, GOV.UK says you must register yourself and each occupied property on the Register your rental property service. The West Midlands opens on 15 December 2026 and that period ends before midnight on 14 March 2027. The East of England opens on 15 January 2027 and that period ends before midnight on 14 April 2027. The annual fee is £65 per property, and the first payment is adjusted during the rollout. This is general information, not legal advice.',
+    button: 'Keep my landlord records',
+    stepsHeading: 'How to prepare for registration',
+    datePublished: '2026-12-09',
+    dateModified: '2026-12-09',
+    steps: [
+      {
+        name: 'Confirm the tenancy is in scope.',
+        detail:
+          'GOV.UK says private landlords must register when a property in England is occupied on an assured or regulated tenancy. Supported exempt accommodation, as defined in section 12 of the Supported Housing (Regulatory Oversight) Act 2023, is the published exception.',
+      },
+      {
+        name: 'Use the property\'s region, not where you live.',
+        detail:
+          'The West Midlands period starts on 15 December 2026 and ends before midnight on 14 March 2027. The East of England starts on 15 January 2027 and ends before midnight on 14 April 2027. Later regions follow monthly. You can register before a start date, and a property should not be registered after its end date.',
+      },
+      {
+        name: 'Gather the property details.',
+        detail:
+          'Have the address, the number of bedrooms and whether the home is currently let, a correspondence address in England or Wales, and contact details for any managing agent, superior landlord or freeholder.',
+      },
+      {
+        name: 'Collect the certificates and tenancy information.',
+        detail:
+          'GOV.UK asks for gas safety evidence where there is a gas supply, an electrical safety certificate, an Energy Performance Certificate, tenancy information including the rent, and any HMO or other licence. Some of this can be added within 28 days of registering.',
+      },
+      {
+        name: 'Register on GOV.UK and pay the property fee.',
+        detail:
+          'You register with GOV.UK One Login, or with a paper form if you do not have digital access. The annual fee is £65 per property and is not subject to VAT. During the rollout the first payment is adjusted. GOV.UK\'s example for 15 December 2026 is £5.34.',
+      },
+      {
+        name: 'Keep the record current.',
+        detail:
+          'GOV.UK says information that changes or expires must be updated within 28 days. A LushLands account can hold the property, tenant, rent and maintenance notes. It does not submit the registration or pay the fee.',
+      },
+    ],
+    faqs: [
+      {
+        question: "What is England's private landlord register?",
+        answer:
+          'GOV.UK calls the service Register your rental property. The Renters\' Rights Act requires private landlords to register themselves and their privately let properties in England. The Ministry of Housing, Communities and Local Government operates it. You use GOV.UK One Login, and a paper application is available if you do not have digital access. This page summarises the GOV.UK guidance for landlords and is not legal advice.',
+      },
+      {
+        question: 'Who has to register a rental property in England?',
+        answer:
+          'GOV.UK says you must register if you are a private landlord renting out a property in England that is occupied by tenants on an assured or regulated tenancy. That includes organisations that act as private landlords. During the rollout, from 15 December 2026 to 14 November 2027, this covers properties that are let or become let. A tenancy that is supported exempt accommodation under section 12 of the Supported Housing (Regulatory Oversight) Act 2023 does not have to be registered. Where landlords share a property, GOV.UK says each landlord registers. Check the guidance for joint owners, companies and partnerships.',
+      },
+      {
+        question: 'When do the West Midlands and East of England periods end?',
+        answer:
+          'GOV.UK rolls the service out by region, and each period ends before midnight on the published end date. The West Midlands starts on 15 December 2026 and ends before midnight on 14 March 2027. The East of England starts on 15 January 2027 and ends before midnight on 14 April 2027. The date follows the property\'s location, not where you live. You can register before a region\'s start date. Later regions run monthly through to the South West, which starts on 15 August 2027.',
+      },
+      {
+        question: 'Is the landlord register fee £65?',
+        answer:
+          'GOV.UK states an annual fee of £65 per property. The fee is not subject to VAT. You are not charged to register as a landlord or to update a record. You pay when you register each property, and then annually. During the rollout the fee is adjusted so days before 15 November 2027 are not charged. GOV.UK\'s worked example for a property registered on 15 December 2026 is £5.34. The £65 figure is the annual fee, not necessarily the amount of the first payment.',
+      },
+      {
+        question: 'Can LushLands register my property for me?',
+        answer:
+          'No. LushLands can store the property, tenant, rent and maintenance records you use while you prepare, so those details sit in one account. It does not submit your registration, pay the fee or decide whether you must register. GOV.UK says you start the registration and you remain responsible, even if a letting agent later adds tenancy or safety information. Read the GOV.UK guidance, or ask a qualified adviser, before you rely on it.',
+      },
+    ],
+  },
 ] as const satisfies readonly Guide[];
 
 function assertNoHeldClaims(value: string, label: string): void {
   if (/premium|affiliate|5 properties|property limit/i.test(value)) {
     throw new Error(`${label} includes a held or affiliate claim`);
+  }
+}
+
+function assertIsoDate(value: string | undefined, label: string): void {
+  if (value !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    throw new Error(`${label} must be YYYY-MM-DD`);
   }
 }
 
@@ -331,6 +414,8 @@ export function guideJsonLdFor(guide: Guide): string {
   }
   assertNoHeldClaims(guide.shortAnswer, guide.path);
   assertNoHeldClaims(guide.description, guide.path);
+  assertIsoDate(guide.datePublished, `${guide.path} datePublished`);
+  assertIsoDate(guide.dateModified, `${guide.path} dateModified`);
 
   const graph = {
     '@context': 'https://schema.org',
@@ -374,7 +459,8 @@ export function guideJsonLdFor(guide: Guide): string {
         '@id': `${canonical}#article`,
         headline: guide.h1,
         description: guide.shortAnswer,
-        datePublished: GUIDE_PUBLISHED,
+        datePublished: guide.datePublished ?? GUIDE_PUBLISHED,
+        ...(guide.dateModified ? { dateModified: guide.dateModified } : {}),
         url: canonical,
         mainEntityOfPage: { '@type': 'WebPage', '@id': canonical, name: guide.h1, url: canonical },
         image: OG_IMAGE,

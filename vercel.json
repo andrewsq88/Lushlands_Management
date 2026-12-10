@@ -12,6 +12,7 @@
     { "source": "/guides/maintenance-log-template/", "destination": "/guides/maintenance-log-template", "permanent": true },
     { "source": "/guides/tenant-records/", "destination": "/guides/tenant-records", "permanent": true },
     { "source": "/guides/property-management-for-letting-agents/", "destination": "/guides/property-management-for-letting-agents", "permanent": true },
+    { "source": "/guides/landlord-register-england/", "destination": "/guides/landlord-register-england", "permanent": true },
     { "source": "/Possible Property Hub Logo.png", "destination": "/possible-property-hub-logo.png", "permanent": true }
   ],
   "rewrites": [

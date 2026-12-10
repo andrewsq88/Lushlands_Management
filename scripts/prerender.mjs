@@ -227,6 +227,7 @@ try {
     '/guides/maintenance-log-template',
     '/guides/tenant-records',
     '/guides/property-management-for-letting-agents',
+    '/guides/landlord-register-england',
   ]) {
     const url = publicPath === '/'
       ? 'https://www.lushlandsmanagement.com/'
@@ -320,6 +321,7 @@ try {
     '/guides/maintenance-log-template\n',
     '/guides/tenant-records\n',
     '/guides/property-management-for-letting-agents\n',
+    '/guides/landlord-register-england\n',
     '/llms.txt\n',
   ]) {
     const count = robots.split(`Allow: ${allowed}`).length - 1;
@@ -356,6 +358,7 @@ try {
       '/guides/maintenance-log-template',
       '/guides/tenant-records',
       '/guides/property-management-for-letting-agents',
+      '/guides/landlord-register-england',
     ]) {
       if (!guidesSection.includes(`href="${guidePath}"`)) {
         throw new Error(`${route} Landlord guides section is missing ${guidePath}`);
@@ -429,6 +432,14 @@ try {
       button: 'Try LushLands',
       steps: 6,
       question: 'Can letting agents use LushLands?',
+    },
+    {
+      dir: 'guides/landlord-register-england',
+      h1: 'The private landlord register in England',
+      title: "England's Landlord Register: What to Know",
+      button: 'Keep my landlord records',
+      steps: 6,
+      question: "What is England's private landlord register?",
     },
   ];
   const sitemapXml = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
