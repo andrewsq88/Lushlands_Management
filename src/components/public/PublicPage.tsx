@@ -53,7 +53,7 @@ export function PublicPage({ path, signedIn }: { path: string; signedIn: boolean
       </main>
 
       {showAds && <AdsterraNative />}
-      <PublicFooter />
+      <PublicFooter showCheckerLink={path !== '/guides/landlord-register-england'} />
       <CookieBanner />
     </div>
   );
@@ -344,7 +344,7 @@ function LandlordGuides() {
   );
 }
 
-function PublicFooter() {
+function PublicFooter({ showCheckerLink }: { showCheckerLink: boolean }) {
   return (
     <footer className="border-t border-gray-200 py-6 text-center text-sm text-gray-500">
       <p>LushLands Management</p>
@@ -362,15 +362,16 @@ function PublicFooter() {
             {guide.title}
           </a>
         ))}
-        {/* COPY: guides nav checker link */}
-        <a
-          href={registerPrepCheckerHref('guides-nav')}
-          className={guideLink}
-          target="_blank"
-          rel="noopener"
-        >
-          Landlord register checker
-        </a>
+        {showCheckerLink ? (
+          <a
+            href={registerPrepCheckerHref('guides-nav')}
+            className={guideLink}
+            target="_blank"
+            rel="noopener"
+          >
+            Landlord register checker
+          </a>
+        ) : null}
       </nav>
       <nav aria-labelledby="explore-other-sites" className="mt-6">
         <h2 id="explore-other-sites" className="text-sm font-medium text-gray-700">

@@ -39,11 +39,10 @@ function pageHtml(path: string): string {
 }
 
 describe('RegisterPrep cross-promo card', () => {
-  it('uses the homepage URL with the cross-promo query and no hash', () => {
+  it('points the card button at the checker with the cross-promo query', () => {
     expect(REGISTER_PREP_CARD_HREF).toBe(
-      'https://www.registerprep.co.uk/?utm_source=lushlands&utm_medium=referral&utm_campaign=cross_promo&utm_content=register_card',
+      'https://www.registerprep.co.uk/do-i-need-to-register/?utm_source=lushlands&utm_medium=referral&utm_campaign=cross_promo&utm_content=register_card',
     );
-    expect(REGISTER_PREP_CARD_HREF.includes('#')).toBe(false);
   });
 
   it.each(WITH_CARD)('renders the exact card once on %s, clear of ad slots', (path) => {
@@ -80,6 +79,21 @@ describe('RegisterPrep cross-promo card', () => {
     expect(html).not.toContain(inHtml(HEADLINE));
     expect(html).not.toContain(HREF_ESCAPED);
     expect(html).not.toContain(BUTTON);
+  });
+
+  it('keeps the England guide on the checker, without the prep pack or homepage', () => {
+    const html = pageHtml('/guides/landlord-register-england');
+    const hrefs = [...html.matchAll(/href="(https:\/\/www\.registerprep\.co\.uk[^"]*)"/g)].map((match) =>
+      match[1].replace(/&amp;/g, '&'),
+    );
+    expect(hrefs).toEqual([REGISTER_PREP_CARD_HREF]);
+    expect(html).not.toContain('/prep-pack/');
+    expect(html).not.toContain('Check if you need to register');
+    expect(html).not.toContain('See the prep pack');
+    expect(html).not.toContain('Landlord register checker');
+    expect(html).not.toContain('https://www.registerprep.co.uk/?');
+    expect(pageHtml('/')).toContain('Landlord register checker');
+    expect(pageHtml('/welcome')).toContain('Landlord register checker');
   });
 
   it('is absent from the sign-in form', () => {
