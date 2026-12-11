@@ -4,17 +4,11 @@ import { AdsterraNative } from '../AdsterraNative';
 import { ADS_ENABLED } from '../../lib/adsConfig';
 import { GUIDES, type Guide } from '../../seo/guides';
 import { RegisterPrepCard } from './RegisterPrepCard';
-import {
-  GOV_UK_LANDLORD_REGISTER_HREF,
-  registerPrepCheckerHref,
-  registerPrepPackHref,
-} from './registerPrep';
+import { GOV_UK_LANDLORD_REGISTER_HREF } from './registerPrep';
 
 const textLink = 'text-blue-600 hover:text-blue-700';
 const buttonClass =
   'inline-flex items-center px-4 py-2 rounded-md text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2';
-const outlineButton =
-  'inline-flex items-center px-4 py-2 rounded-md text-sm font-medium text-blue-700 bg-white border border-blue-600 hover:bg-blue-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2';
 
 const GUIDE_MONTHS = [
   'January',
@@ -536,16 +530,8 @@ function LandlordRegister({ guide }: { guide: Guide }) {
       <p className="mt-3 max-w-3xl text-gray-600">
         The Renters' Rights Act 2025 requires a national register of private landlords and their rented homes in England. GOV.UK has published landlord guidance for the Register your rental property service, and registration opens region by region from 15 December 2026. This guide explains what that service is, who it covers, the dates and fee on GOV.UK, the documents to have ready, and how a LushLands account can hold the records you will need. It is general information, not legal advice, and it does not replace the GOV.UK page.
       </p>
-      <p className="mt-6 flex flex-wrap gap-3">
-        <a
-          href={registerPrepCheckerHref('guide')}
-          className={buttonClass}
-          target="_blank"
-          rel="noopener"
-        >
-          Check if you need to register
-        </a>
-        <a href="/auth" className={outlineButton}>{guide.button}</a>
+      <p className="mt-6">
+        <a href="/auth" className={buttonClass}>{guide.button}</a>
       </p>
       <GuideAds slot={1} />
       <div className="mt-8 space-y-8">
@@ -634,23 +620,6 @@ function LandlordRegister({ guide }: { guide: Guide }) {
           {/* COPY: penalties */}
           <p>
             GOV.UK says you may be subject to penalties of up to £7,000 for failing to register yourself and your property, and penalties of up to £40,000 for knowingly or recklessly providing false or misleading information, or for continuing or repeated breaches of certain requirements. A local authority may enforce the rules. From 15 December 2026, tenants may be able to apply for a rent repayment order in some of those cases, and only once the registration period for the property's area has opened. Those applications are reviewed by the First-tier Tribunal. This is a summary of the published guidance, not advice on a penalty.
-          </p>
-        </Section>
-        <Section heading="A free checker, and a prep pack">
-          {/* COPY: RegisterPrep */}
-          <p>
-            If you want a short check before you read the full guidance,{' '}
-            <ExternalLink href={registerPrepCheckerHref('guide')}>
-              RegisterPrep's free checker
-            </ExternalLink>
-            {' '}asks six questions about the property, the letting and the region. It applies published rules. It is not a decision by a council or by GOV.UK.
-          </p>
-          <p>
-            RegisterPrep also sells a £29 prep pack: a checklist, document tracker and deadline planner based on the GOV.UK guidance. It does not register the property or pay the fee.{' '}
-            <ExternalLink href={registerPrepPackHref('guide-prep-pack')}>
-              See the prep pack
-            </ExternalLink>
-            .
           </p>
         </Section>
         <Section heading="How LushLands can hold the records">
