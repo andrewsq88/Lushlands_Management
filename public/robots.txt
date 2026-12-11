@@ -1,12 +1,17 @@
 # Public pages are allowed by default:
-# /, /welcome, /faq, /terms, /privacy, /disclaimer.
+# /, /welcome, /faq, /terms, /privacy, /disclaimer,
+# /guides/track-rent-payments, /guides/maintenance-log-template,
+# /guides/tenant-records, /guides/property-management-for-letting-agents,
+# /guides/landlord-register-england, /guides/how-to-reference-a-tenant,
+# /guides/end-of-tenancy-checklist.
 # The signed-in dashboard uses /, which is also the public homepage, so / stays allowed.
 # Disallow auth, payment, checkout, and private dashboard routes.
 # There is no /dashboard or /sign-in path.
 # Sign-in is /auth, /login, and /signup. Stripe checkout returns to /payments.
 # /checkout is disallowed so a checkout path is not crawled. /spa.html is the app shell.
-# GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, and Google-Extended each get
-# explicit Allow entries for the public pages and /llms.txt, and the same Disallow list.
+# GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, Google-Extended
+# and Bingbot each get explicit Allow entries for the public pages and /llms.txt,
+# and the same Disallow list. A named group does not inherit User-agent: *.
 
 User-agent: GPTBot
 Disallow: /auth
@@ -27,6 +32,13 @@ Allow: /faq
 Allow: /terms
 Allow: /privacy
 Allow: /disclaimer
+Allow: /guides/track-rent-payments
+Allow: /guides/maintenance-log-template
+Allow: /guides/tenant-records
+Allow: /guides/property-management-for-letting-agents
+Allow: /guides/landlord-register-england
+Allow: /guides/how-to-reference-a-tenant
+Allow: /guides/end-of-tenancy-checklist
 Allow: /llms.txt
 
 User-agent: OAI-SearchBot
@@ -48,9 +60,16 @@ Allow: /faq
 Allow: /terms
 Allow: /privacy
 Allow: /disclaimer
+Allow: /guides/track-rent-payments
+Allow: /guides/maintenance-log-template
+Allow: /guides/tenant-records
+Allow: /guides/property-management-for-letting-agents
+Allow: /guides/landlord-register-england
+Allow: /guides/how-to-reference-a-tenant
+Allow: /guides/end-of-tenancy-checklist
 Allow: /llms.txt
 
-User-agent: ClaudeBot
+User-agent: ChatGPT-User
 Disallow: /auth
 Disallow: /login
 Disallow: /signup
@@ -69,6 +88,13 @@ Allow: /faq
 Allow: /terms
 Allow: /privacy
 Allow: /disclaimer
+Allow: /guides/track-rent-payments
+Allow: /guides/maintenance-log-template
+Allow: /guides/tenant-records
+Allow: /guides/property-management-for-letting-agents
+Allow: /guides/landlord-register-england
+Allow: /guides/how-to-reference-a-tenant
+Allow: /guides/end-of-tenancy-checklist
 Allow: /llms.txt
 
 User-agent: PerplexityBot
@@ -90,6 +116,41 @@ Allow: /faq
 Allow: /terms
 Allow: /privacy
 Allow: /disclaimer
+Allow: /guides/track-rent-payments
+Allow: /guides/maintenance-log-template
+Allow: /guides/tenant-records
+Allow: /guides/property-management-for-letting-agents
+Allow: /guides/landlord-register-england
+Allow: /guides/how-to-reference-a-tenant
+Allow: /guides/end-of-tenancy-checklist
+Allow: /llms.txt
+
+User-agent: ClaudeBot
+Disallow: /auth
+Disallow: /login
+Disallow: /signup
+Disallow: /checkout
+Disallow: /properties
+Disallow: /tenants
+Disallow: /maintenance
+Disallow: /payments
+Disallow: /financing
+Disallow: /down-payment
+Disallow: /subscription
+Disallow: /spa.html
+Allow: /
+Allow: /welcome
+Allow: /faq
+Allow: /terms
+Allow: /privacy
+Allow: /disclaimer
+Allow: /guides/track-rent-payments
+Allow: /guides/maintenance-log-template
+Allow: /guides/tenant-records
+Allow: /guides/property-management-for-letting-agents
+Allow: /guides/landlord-register-england
+Allow: /guides/how-to-reference-a-tenant
+Allow: /guides/end-of-tenancy-checklist
 Allow: /llms.txt
 
 User-agent: Google-Extended
@@ -111,6 +172,41 @@ Allow: /faq
 Allow: /terms
 Allow: /privacy
 Allow: /disclaimer
+Allow: /guides/track-rent-payments
+Allow: /guides/maintenance-log-template
+Allow: /guides/tenant-records
+Allow: /guides/property-management-for-letting-agents
+Allow: /guides/landlord-register-england
+Allow: /guides/how-to-reference-a-tenant
+Allow: /guides/end-of-tenancy-checklist
+Allow: /llms.txt
+
+User-agent: Bingbot
+Disallow: /auth
+Disallow: /login
+Disallow: /signup
+Disallow: /checkout
+Disallow: /properties
+Disallow: /tenants
+Disallow: /maintenance
+Disallow: /payments
+Disallow: /financing
+Disallow: /down-payment
+Disallow: /subscription
+Disallow: /spa.html
+Allow: /
+Allow: /welcome
+Allow: /faq
+Allow: /terms
+Allow: /privacy
+Allow: /disclaimer
+Allow: /guides/track-rent-payments
+Allow: /guides/maintenance-log-template
+Allow: /guides/tenant-records
+Allow: /guides/property-management-for-letting-agents
+Allow: /guides/landlord-register-england
+Allow: /guides/how-to-reference-a-tenant
+Allow: /guides/end-of-tenancy-checklist
 Allow: /llms.txt
 
 User-agent: *

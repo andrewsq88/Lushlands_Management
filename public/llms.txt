@@ -23,6 +23,8 @@ Sign-in, payment, checkout, and private dashboard addresses are not public pages
 - [How to Keep Tenant Records as a Landlord](https://www.lushlandsmanagement.com/guides/tenant-records): What landlords should keep in tenant records, how to organise them, handling personal data responsibly and a simple template.
 - [Property Management Software for Letting Agents](https://www.lushlandsmanagement.com/guides/property-management-for-letting-agents): What letting agents need from property management software, how to set up a system and a weekly review for property managers.
 - [England's Landlord Register: What to Know](https://www.lushlandsmanagement.com/guides/landlord-register-england): What England's private landlord register is, who must register, the GOV.UK regional dates, the £65 fee and documents to prepare.
+- [How to Reference a Tenant as a Landlord](https://www.lushlandsmanagement.com/guides/how-to-reference-a-tenant): What to record when referencing a tenant, including identity, income, a previous landlord, and the England Right to Rent check.
+- [End of Tenancy Checklist for Landlords](https://www.lushlandsmanagement.com/guides/end-of-tenancy-checklist): A checklist for the end of a tenancy: inventory, meters, keys, and what GOV.UK says about returning a deposit.
 
 ## Optional
 

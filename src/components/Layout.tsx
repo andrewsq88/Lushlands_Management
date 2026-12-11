@@ -2,7 +2,7 @@ import React from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { Home, LogOut, User, Users, DollarSign, TrendingUp, PiggyBank, Wrench, CreditCard } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
-import { LOGO_PATH } from '../seo/site';
+import { LOGO_MARK_HEIGHT, LOGO_MARK_PATH, LOGO_MARK_WIDTH } from '../seo/site';
 import { ToastViewport } from './ToastViewport';
 
 interface LayoutProps {
@@ -39,9 +39,12 @@ export function Layout({ children }: LayoutProps) {
           <div className="flex justify-between h-16">
             {/* Logo and Brand Name */}
             <div className="flex items-center min-w-0">
-              <img 
-                src={LOGO_PATH} 
-                alt="LushLands Management Logo" 
+              <img
+                src={LOGO_MARK_PATH}
+                alt="LushLands Management Logo"
+                width={LOGO_MARK_WIDTH}
+                height={LOGO_MARK_HEIGHT}
+                decoding="async"
                 className="h-10 w-10 object-contain flex-shrink-0"
               />
               <span className="ml-3 text-xl font-bold text-transparent bg-gradient-to-r from-cyan-500 to-blue-600 bg-clip-text whitespace-nowrap">

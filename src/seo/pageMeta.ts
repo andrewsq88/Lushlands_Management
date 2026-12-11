@@ -59,19 +59,19 @@ function guidePage(guide: (typeof GUIDES)[number]): PageMetaValues {
 
 export const HOME_PAGE_HEAD: PageMetaValues = page({
   path: '/',
-  heading: 'Property management for landlords and tenants',
-  title: 'LushLands Management - Professional Property Management Platform',
+  heading: 'Property management software for landlords and property managers',
+  title: 'Landlord Property Management Software | LushLands',
   description:
-    'Property management software for landlords and property managers in any country. Record properties, tenants, maintenance, and payments in one place, with optional audio and video tools.',
-  keywords: 'property management, landlord, property manager, letting agent, tenant, maintenance, payments',
+    'Property management software for landlords and property managers in any country. Track properties, tenants, maintenance and rent. A free plan is available.',
+  keywords: 'property management software, landlord software, property manager, letting agent, rent tracking, tenant records',
 });
 
 export const WELCOME_PAGE_HEAD: PageMetaValues = page({
   path: '/welcome',
   heading: 'Property management software for landlords in any country',
-  title: 'Property Management Software for Landlords & Letting Agents | LushLands',
+  title: 'Letting Agent Property Management Software | LushLands',
   description:
-    'Property management software for landlords, letting agents, and property managers in any country. Track properties, tenants, maintenance, and rent payments. A free plan is available. Premium is 15 US dollars a month.',
+    'Software for landlords, letting agents and property managers in any country. Track properties, tenants, maintenance and rent. A free plan is available.',
 });
 
 export const FAQ_PAGE_HEAD: PageMetaValues = page({
@@ -106,12 +106,6 @@ export const DISCLAIMER_PAGE_HEAD: PageMetaValues = page({
     'LushLands Management is not legal, financial, or tax advice. You are responsible for local laws. AI and audio content may contain errors.',
 });
 
-export const TRACK_RENT_PAGE_HEAD: PageMetaValues = guidePage(GUIDES[0]);
-export const MAINTENANCE_LOG_PAGE_HEAD: PageMetaValues = guidePage(GUIDES[1]);
-export const TENANT_RECORDS_PAGE_HEAD: PageMetaValues = guidePage(GUIDES[2]);
-export const LETTING_AGENTS_PAGE_HEAD: PageMetaValues = guidePage(GUIDES[3]);
-export const LANDLORD_REGISTER_PAGE_HEAD: PageMetaValues = guidePage(GUIDES[4]);
-
 export const PUBLIC_PAGES: readonly PageMetaValues[] = [
   HOME_PAGE_HEAD,
   WELCOME_PAGE_HEAD,
@@ -119,11 +113,7 @@ export const PUBLIC_PAGES: readonly PageMetaValues[] = [
   TERMS_PAGE_HEAD,
   PRIVACY_PAGE_HEAD,
   DISCLAIMER_PAGE_HEAD,
-  TRACK_RENT_PAGE_HEAD,
-  MAINTENANCE_LOG_PAGE_HEAD,
-  TENANT_RECORDS_PAGE_HEAD,
-  LETTING_AGENTS_PAGE_HEAD,
-  LANDLORD_REGISTER_PAGE_HEAD,
+  ...GUIDES.map(guidePage),
 ];
 
 const pagesByPath = new Map<string, PageMetaValues>(PUBLIC_PAGES.map((entry) => [entry.path, entry]));

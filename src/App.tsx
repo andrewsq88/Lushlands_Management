@@ -16,6 +16,7 @@ import { Financing } from './components/Financing';
 import { DownPayment } from './components/DownPayment';
 import { SubscriptionManager } from './components/SubscriptionManager';
 import { PublicLanding } from './components/PublicLanding';
+import { RouteRobots } from './components/RouteRobots';
 import { PUBLIC_PAGES } from './seo/pageMeta';
 
 function DashboardLayout({ children }: { children?: ReactNode }) {
@@ -58,6 +59,7 @@ function App({ assumeSignedIn = false }: { assumeSignedIn?: boolean }) {
 
   return (
     <Router>
+      <RouteRobots />
       <ConsentedAnalytics />
       <Routes>
         {PUBLIC_PAGES.filter((page) => page.path !== '/').map((page) => (

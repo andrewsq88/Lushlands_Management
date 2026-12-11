@@ -287,8 +287,11 @@ export function PropertyPhotosModal({ property, onClose }: PropertyPhotosModalPr
                     <img
                       src={photo.url}
                       alt={photo.name}
+                      width={640}
+                      height={640}
                       className="w-full h-full object-cover"
                       loading="lazy"
+                      decoding="async"
                     />
                     
                     {/* Overlay with actions */}

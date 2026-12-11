@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Eye, EyeOff, MailCheck } from 'lucide-react';
 import { useAuth } from '../hooks/useAuth';
-import { LOGO_PATH } from '../seo/site';
+import { LOGO_MARK_HEIGHT, LOGO_MARK_PATH, LOGO_MARK_WIDTH } from '../seo/site';
 
 /** /signup opens in sign-up mode; /auth, /login and every other path open in sign-in mode. */
 function initialSignUpMode(): boolean {
@@ -92,9 +92,12 @@ export function AuthForm() {
       <div className="max-w-md w-full space-y-8">
         <div className="text-center font-playfair">
           <div className="flex justify-center">
-            <img 
-              src={LOGO_PATH} 
-              alt="LushLands Management Logo" 
+            <img
+              src={LOGO_MARK_PATH}
+              alt="LushLands Management Logo"
+              width={LOGO_MARK_WIDTH}
+              height={LOGO_MARK_HEIGHT}
+              decoding="async"
               className="h-16 w-16 object-contain"
             />
           </div>
