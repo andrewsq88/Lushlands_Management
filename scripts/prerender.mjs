@@ -23,7 +23,30 @@ if (!headRe.test(shell)) {
   throw new Error('Built index.html is missing app-head markers.');
 }
 
-fs.writeFileSync(path.join(dist, 'spa.html'), shell);
+/**
+ * Auth, payment, checkout and dashboard routes all serve this shell.
+ * noindex must not be paired with a canonical to the homepage: Google can
+ * treat that pair as a request to index the target instead.
+ */
+function noindexAppShell(html) {
+  let document = html.replace(
+    '<!--app-head-->',
+    '<!--app-head-->\n    <meta name="robots" content="noindex, nofollow" />',
+  );
+  document = document.replace(/\n    <link rel="canonical" href="[^"]*" \/>/, '');
+  if (!document.includes('<meta name="robots" content="noindex, nofollow" />')) {
+    throw new Error('spa.html is missing noindex.');
+  }
+  if (document.includes('rel="canonical"')) {
+    throw new Error('spa.html must not canonicalise private routes to the homepage.');
+  }
+  if (document.includes('data-ssg="true"')) {
+    throw new Error('spa.html must stay an empty shell.');
+  }
+  return document;
+}
+
+fs.writeFileSync(path.join(dist, 'spa.html'), noindexAppShell(shell));
 
 const REQUIRED_HEAD = [
   '<title>',
@@ -228,6 +251,8 @@ try {
     '/guides/tenant-records',
     '/guides/property-management-for-letting-agents',
     '/guides/landlord-register-england',
+    '/guides/how-to-reference-a-tenant',
+    '/guides/end-of-tenancy-checklist',
   ]) {
     const url = publicPath === '/'
       ? 'https://www.lushlandsmanagement.com/'
@@ -284,7 +309,7 @@ try {
     'href="https://www.weeklymealplan.space/?utm_source=lushlands&amp;utm_medium=crosslink&amp;utm_campaign=footer-2026-11"';
   const otherSitesTitle = 'Explore our other sites';
 
-  const aiCrawlers = ['GPTBot', 'OAI-SearchBot', 'ClaudeBot', 'PerplexityBot', 'Google-Extended'];
+  const aiCrawlers = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'PerplexityBot', 'ClaudeBot', 'Google-Extended', 'Bingbot'];
   for (const bot of aiCrawlers) {
     if (!robots.includes(`User-agent: ${bot}\n`)) {
       throw new Error(`robots.txt is missing ${bot}.`);
@@ -322,6 +347,8 @@ try {
     '/guides/tenant-records\n',
     '/guides/property-management-for-letting-agents\n',
     '/guides/landlord-register-england\n',
+    '/guides/how-to-reference-a-tenant\n',
+    '/guides/end-of-tenancy-checklist\n',
     '/llms.txt\n',
   ]) {
     const count = robots.split(`Allow: ${allowed}`).length - 1;
@@ -359,6 +386,8 @@ try {
       '/guides/tenant-records',
       '/guides/property-management-for-letting-agents',
       '/guides/landlord-register-england',
+      '/guides/how-to-reference-a-tenant',
+      '/guides/end-of-tenancy-checklist',
     ]) {
       if (!guidesSection.includes(`href="${guidePath}"`)) {
         throw new Error(`${route} Landlord guides section is missing ${guidePath}`);
@@ -440,6 +469,22 @@ try {
       button: 'Keep my landlord records',
       steps: 6,
       question: "What is England's private landlord register?",
+    },
+    {
+      dir: 'guides/how-to-reference-a-tenant',
+      h1: 'How to reference a tenant',
+      title: 'How to Reference a Tenant as a Landlord',
+      button: 'Save my referencing notes',
+      steps: 6,
+      question: 'What should a landlord record when referencing a tenant?',
+    },
+    {
+      dir: 'guides/end-of-tenancy-checklist',
+      h1: 'End of tenancy checklist for landlords',
+      title: 'End of Tenancy Checklist for Landlords',
+      button: 'Organise my tenancy records',
+      steps: 6,
+      question: 'What should a landlord do at the end of a tenancy?',
     },
   ];
   const sitemapXml = fs.readFileSync(path.join(dist, 'sitemap.xml'), 'utf8');
@@ -555,6 +600,18 @@ try {
     if (canonical !== expectedCanonical || ogUrl !== expectedCanonical || twitterUrl !== expectedCanonical) {
       throw new Error(`${page.path} canonical does not match its own www URL`);
     }
+    if (/<meta name="robots" content="[^"]*noindex/i.test(html)) {
+      throw new Error(`${page.path} must stay indexable`);
+    }
+    if (!html.includes('<html lang="en">')) {
+      throw new Error(`${page.path} is missing lang="en"`);
+    }
+    if ((html.match(/<h1\b/g) ?? []).length !== 1) {
+      throw new Error(`${page.path} must have exactly one H1`);
+    }
+    if (!html.includes('display=swap')) {
+      throw new Error(`${page.path} fonts must use font-display swap`);
+    }
     if (ogTitle !== title || twitterTitle !== title || ogDescription !== description || twitterDescription !== description) {
       throw new Error(`${page.path} Open Graph or Twitter tags conflict with the title or description`);
     }
@@ -629,6 +686,15 @@ try {
       if (article.mainEntityOfPage?.name !== article.headline || article.mainEntityOfPage?.url !== expectedCanonical) {
         throw new Error(`${page.path} WebPage entity is missing its name or canonical URL`);
       }
+      if (!article.dateModified || !html.includes(`<time datetime="${article.dateModified}">`) || !html.includes('Last updated')) {
+        throw new Error(`${page.path} is missing a visible last-updated date matching Article JSON-LD`);
+      }
+      if (!html.includes('href="/faq"') || !html.includes('href="/"')) {
+        throw new Error(`${page.path} is missing an internal link to the FAQ or homepage`);
+      }
+      if (!html.includes('https://www.gov.uk/')) {
+        throw new Error(`${page.path} states landlord facts without a GOV.UK link`);
+      }
       if (!howTo?.name || howTo.name !== article.headline || !Array.isArray(howTo.step) || howTo.step.some((step) => {
         const detail = step.text?.startsWith(`${step.name} `) ? step.text.slice(step.name.length + 1) : '';
         return !step.name || !detail || !markupHas(html, step.name) || !markupHas(html, detail);
@@ -646,11 +712,32 @@ try {
     }
   }
 
-  if ((spa.match(/<link rel="canonical"/g) ?? []).length !== 1) {
-    throw new Error('spa.html does not have exactly one canonical');
+  if ((spa.match(/<link rel="canonical"/g) ?? []).length !== 0) {
+    throw new Error('spa.html must not include a canonical URL');
   }
-  if (spa.includes('name="robots"') || spa.includes('noindex')) {
-    throw new Error('spa.html robots meta changed');
+  if (!spa.includes('<meta name="robots" content="noindex, nofollow" />')) {
+    throw new Error('spa.html must noindex auth, payment and dashboard routes');
+  }
+  if (!spa.includes('<html lang="en">')) {
+    throw new Error('spa.html is missing lang="en"');
+  }
+
+  const noindexSources = new Set(
+    (vercel.headers ?? [])
+      .filter((rule) => rule.headers?.some((header) => header.key === 'X-Robots-Tag' && /noindex/i.test(header.value)))
+      .map((rule) => rule.source),
+  );
+  for (const source of [
+    '/(auth|login|signup|checkout|properties|tenants|maintenance|payments|financing|down-payment|subscription)',
+    '/spa.html',
+  ]) {
+    if (!noindexSources.has(source)) {
+      throw new Error(`vercel.json is missing an X-Robots-Tag noindex header for ${source}`);
+    }
+  }
+  const catchAll = vercel.headers?.find((rule) => rule.source === '/(.*)');
+  if (catchAll?.headers?.some((header) => header.key === 'X-Robots-Tag')) {
+    throw new Error('The site-wide header must not noindex public pages.');
   }
 
   console.log(`Prerendered ${pages.length} public pages and wrote sitemap.xml (ads ${ADS_ENABLED ? 'on' : 'off'})`);

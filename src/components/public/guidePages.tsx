@@ -3,6 +3,7 @@ import { AdsterraRectangle } from '../AdsterraBanner';
 import { AdsterraNative } from '../AdsterraNative';
 import { ADS_ENABLED } from '../../lib/adsConfig';
 import { GUIDES, type Guide } from '../../seo/guides';
+import { OFFICIAL_SOURCES } from '../../seo/sources';
 import { RegisterPrepCard } from './RegisterPrepCard';
 import { GOV_UK_LANDLORD_REGISTER_HREF } from './registerPrep';
 
@@ -54,16 +55,48 @@ function GuideFrame({ guide, children }: { guide: Guide; children: ReactNode }) 
         </ol>
       </nav>
       <h1 className="mt-4 text-3xl font-bold text-gray-900 font-playfair">{guide.h1}</h1>
-      {guide.dateModified ? (
-        <p className="mt-2 text-sm text-gray-500">
-          Updated <time dateTime={guide.dateModified}>{formatGuideDate(guide.dateModified)}</time>
-        </p>
-      ) : null}
+      <p
+        className="mt-2 text-sm text-gray-500"
+        dangerouslySetInnerHTML={{
+          __html: `Last updated <time datetime="${guide.dateModified}">${formatGuideDate(guide.dateModified)}</time>`,
+        }}
+      />
       <p className="mt-3 max-w-3xl text-gray-600">
         <strong className="text-gray-900">Short answer:</strong> {guide.shortAnswer}
       </p>
       {children}
+      <RelatedGuides path={guide.path} />
     </article>
+  );
+}
+
+function RelatedGuides({ path }: { path: string }) {
+  const others = GUIDES.filter((guide) => guide.path !== path);
+  return (
+    <section className="max-w-3xl mt-8">
+      <h2 className="text-2xl font-semibold text-gray-900">Which other landlord guides should I read?</h2>
+      <ul className="mt-3 list-disc list-inside space-y-2 text-gray-600">
+        {others.map((guide) => (
+          <li key={guide.path}>
+            <a className={textLink} href={guide.path}>{guide.title}</a>
+          </li>
+        ))}
+        <li>
+          <a className={textLink} href="/faq">Frequently asked questions</a>
+        </li>
+        <li>
+          <a className={textLink} href="/">LushLands Management homepage</a>
+        </li>
+      </ul>
+    </section>
+  );
+}
+
+function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
+  return (
+    <a href={href} className={textLink} target="_blank" rel="noopener">
+      {children}
+    </a>
   );
 }
 
@@ -181,7 +214,10 @@ export function GuideArticle({ path }: { path: string }) {
   if (guide.path === '/guides/maintenance-log-template') return <MaintenanceLog guide={guide} />;
   if (guide.path === '/guides/tenant-records') return <TenantRecords guide={guide} />;
   if (guide.path === '/guides/landlord-register-england') return <LandlordRegister guide={guide} />;
-  return <LettingAgents guide={guide} />;
+  if (guide.path === '/guides/how-to-reference-a-tenant') return <TenantReferencing guide={guide} />;
+  if (guide.path === '/guides/end-of-tenancy-checklist') return <EndOfTenancy guide={guide} />;
+  if (guide.path === '/guides/property-management-for-letting-agents') return <LettingAgents guide={guide} />;
+  throw new Error(`No article for ${guide.path}`);
 }
 
 function TrackRent({ guide }: { guide: Guide }) {
@@ -192,7 +228,7 @@ function TrackRent({ guide }: { guide: Guide }) {
         intro="Rent is the lifeblood of any rental property, so knowing exactly what has been paid, what is due and what is late matters. Whether you let one flat or a growing portfolio, a clear rent record saves time at the end of the month, helps you spot problems early and makes year-end paperwork far less painful. This guide explains how to set up a simple rent tracking system that works."
       />
       <div className="mt-8 space-y-8">
-        <Section heading="Why tracking rent properly matters">
+        <Section heading="Why does tracking rent properly matter?">
           <ul className="list-disc list-inside space-y-2">
             <Point lead="You spot missed payments quickly." text="The sooner you notice, the sooner you can have a friendly conversation with the tenant." />
             <Point lead="You have a clear history." text="If there is ever a dispute, a dated record of what was due and what was paid is invaluable." />
@@ -200,7 +236,7 @@ function TrackRent({ guide }: { guide: Guide }) {
             <Point lead="You understand your portfolio." text="You can see which properties are occupied, which are vacant and how each one is performing." />
           </ul>
         </Section>
-        <Section heading="What to record for every payment">
+        <Section heading="What should a landlord record for every rent payment?">
           <p>At a minimum, record the following for each rent payment:</p>
           <DataTable
             headers={['Field', 'Example']}
@@ -219,23 +255,27 @@ function TrackRent({ guide }: { guide: Guide }) {
           />
         </Section>
         <Steps guide={guide} />
-        <Section heading="Handling late or missed rent">
+        <Section heading="What should you do about late or missed rent?">
           <p>
-            A missed payment is often a simple mistake, such as a changed bank account or a standing order that failed. Start with a polite message and keep a note of every contact. If arrears continue, the rules on what you can and cannot do depend on where the property is and the type of tenancy. In the UK, the rules differ between England, Scotland, Wales and Northern Ireland, so check the official guidance on GOV.UK or the relevant devolved government website, or speak to a qualified adviser, before taking formal steps. This page is general information, not legal advice.
+            A missed payment is often a simple mistake, such as a changed bank account or a standing order that failed. Start with a polite message and keep a note of every contact. If arrears continue, the rules on what you can and cannot do depend on where the property is and the type of tenancy. In the UK, the rules differ between England, Scotland, Wales and Northern Ireland. Read{' '}
+            <ExternalLink href={OFFICIAL_SOURCES.rentArrears}>GOV.UK's rent arrears guidance</ExternalLink>
+            {' '}and{' '}
+            <ExternalLink href={OFFICIAL_SOURCES.rentingOut}>Renting out your property</ExternalLink>
+            , or the relevant devolved government website, or speak to a qualified adviser, before taking formal steps. This page is general information, not legal advice.
           </p>
         </Section>
-        <Section heading="Spreadsheet or software?">
+        <Section heading="Should landlords use a spreadsheet or property management software?">
           <p>
             A spreadsheet is a fine place to start with one or two properties. As your portfolio grows, it becomes easy to make mistakes, overwrite cells or lose track of which version is current. Property management software keeps rent records next to the property and tenant details, so everything about a tenancy is in one place.
           </p>
         </Section>
-        <Section heading="Tracking rent with LushLands">
+        <Section heading="How can landlords track rent in LushLands?">
           <p>
             LushLands Management is property management software for landlords, letting agents and property managers. You can save each property with its address, rent and details, and mark it as occupied, vacant or in maintenance. You can attach tenants with their contact details and lease dates, and record rent and other charges against the property. If you want to take a card payment, LushLands sends it through Stripe Checkout, and your property records do not store the full card number. LushLands does not hold rent for you or tell you what to charge.
           </p>
           <p>The property, tenant, maintenance and payment records are all available on the free plan.</p>
         </Section>
-        <Section heading="Rent tracking checklist">
+        <Section heading="What should a rent tracking checklist include?">
           <Checklist
             items={[
               'Every property and tenancy listed',
@@ -263,7 +303,7 @@ function MaintenanceLog({ guide }: { guide: Guide }) {
         intro="Repairs are part of every landlord's life. A dripping tap, a broken boiler or a damp patch all need logging, fixing and following up. A rental property maintenance log gives you a single record of every issue, what was done about it and when. It helps you respond quickly, plan ahead and show a clear history if a question ever comes up. This guide explains what to record and includes a template you can copy."
       />
       <div className="mt-8 space-y-8">
-        <Section heading="Why keep a maintenance log?">
+        <Section heading="Why should landlords keep a maintenance log?">
           <ul className="list-disc list-inside space-y-2">
             <Point lead="Nothing falls through the cracks." text="Every reported issue has a status until it is closed." />
             <Point lead="You can prioritise." text="Urgent problems, such as no heating or a water leak, are easy to spot." />
@@ -272,7 +312,7 @@ function MaintenanceLog({ guide }: { guide: Guide }) {
             <Point lead="You keep contractors organised." text="You know who did each job and when." />
           </ul>
         </Section>
-        <Section heading="What to record for each maintenance request">
+        <Section heading="What should a maintenance log include for each repair?">
           <DataTable
             headers={['Field', 'What to write']}
             rows={[
@@ -290,7 +330,7 @@ function MaintenanceLog({ guide }: { guide: Guide }) {
             ]}
           />
         </Section>
-        <Section heading="Rental property maintenance log template">
+        <Section heading="What does a rental property maintenance log template look like?">
           <p>Copy this table into a spreadsheet or document.</p>
           <DataTable
             headers={['Ref', 'Property', 'Date reported', 'Description', 'Priority', 'Action taken', 'Date completed', 'Status']}
@@ -301,7 +341,7 @@ function MaintenanceLog({ guide }: { guide: Guide }) {
             ]}
           />
         </Section>
-        <Section heading="How to set priorities">
+        <Section heading="How should landlords prioritise repairs?">
           <p>A simple three-level system works for most landlords:</p>
           <ul className="list-disc list-inside space-y-2">
             <Point lead="High:" text="issues affecting safety, security, heating, hot water or water leaks. Act as quickly as you can." />
@@ -310,18 +350,28 @@ function MaintenanceLog({ guide }: { guide: Guide }) {
           </ul>
         </Section>
         <Steps guide={guide} />
-        <Section heading="Planned and safety-related checks">
+        <Section heading="Which safety checks should landlords record?">
           <p>
-            Alongside repairs, log routine and safety-related checks. In the UK these can include gas safety checks, electrical safety inspections and smoke and carbon monoxide alarm checks, but the exact duties and timings depend on where the property is and the type of letting. Check the current guidance on GOV.UK or the relevant devolved government website, and use qualified professionals where the rules require them. This page is general information, not legal advice.
+            Alongside repairs, log routine and safety-related checks. Duties depend on where the property is and the type of letting.{' '}
+            <ExternalLink href={OFFICIAL_SOURCES.landlordResponsibilities}>GOV.UK's landlord responsibilities</ExternalLink>
+            {' '}say you must keep the property safe, maintain gas and electrical equipment, provide an Energy Performance Certificate and protect the deposit.{' '}
+            <ExternalLink href={OFFICIAL_SOURCES.safetyResponsibilities}>GOV.UK's private renting safety guidance</ExternalLink>
+            {' '}says a Gas Safe registered engineer must do an annual gas safety check and that the tenant gets a copy of the record. Electrical standards are in the{' '}
+            <ExternalLink href={OFFICIAL_SOURCES.electricalSafety}>electrical safety guidance</ExternalLink>
+            , alarms are covered in the{' '}
+            <ExternalLink href={OFFICIAL_SOURCES.smokeAlarms}>smoke and carbon monoxide alarm booklet</ExternalLink>
+            , and minimum energy standards are in the{' '}
+            <ExternalLink href={OFFICIAL_SOURCES.epcStandard}>MEES landlord guidance</ExternalLink>
+            . Use qualified professionals where the rules require them. This page is general information, not legal advice.
           </p>
         </Section>
-        <Section heading="Keeping your maintenance log in LushLands">
+        <Section heading="How do you keep a maintenance log in LushLands?">
           <p>
             LushLands Management lets you open a maintenance request for a property, describe the job and follow it through to completion. A priority of high, medium or low is suggested from the words in the description, and you can change it. Treat that suggestion as a sorting aid, not a safety inspection. Each property can also be marked as in maintenance, so you can see at a glance which homes have work under way.
           </p>
           <p>Maintenance sits alongside your property, tenant and payment records, all of which are on the free plan.</p>
         </Section>
-        <Section heading="Maintenance log checklist">
+        <Section heading="What belongs on a maintenance log checklist?">
           <Checklist
             items={[
               'One clear way for tenants to report problems',
@@ -349,7 +399,7 @@ function TenantRecords({ guide }: { guide: Guide }) {
         intro="Good tenant records make a landlord's life easier. When you can find a tenant's contact details, tenancy dates, payment history and past correspondence in seconds, everyday tasks such as chasing a repair or renewing a tenancy become straightforward. This guide explains what to keep, how to organise it and how to handle personal information responsibly."
       />
       <div className="mt-8 space-y-8">
-        <Section heading="Why tenant records matter">
+        <Section heading="Why do tenant records matter?">
           <ul className="list-disc list-inside space-y-2">
             <Point lead="Smoother day-to-day management." text="Contact details, tenancy dates and notes are all in one place." />
             <Point lead="Clear evidence." text="Dated records help if there is ever a disagreement about what was agreed or when." />
@@ -357,7 +407,7 @@ function TenantRecords({ guide }: { guide: Guide }) {
             <Point lead="Better planning." text="You can see when tenancies end and plan renewals or re-lets in good time." />
           </ul>
         </Section>
-        <Section heading="What to keep in a tenant record">
+        <Section heading="What should a landlord keep in a tenant record?">
           <DataTable
             headers={['Category', 'What to include']}
             rows={[
@@ -374,7 +424,7 @@ function TenantRecords({ guide }: { guide: Guide }) {
           />
         </Section>
         <Steps guide={guide} />
-        <Section heading="Handling personal information responsibly">
+        <Section heading="How should landlords handle tenant personal information?">
           <p>
             Tenant records contain personal information, so treat them with care. In the UK, data protection law applies to how you collect, store and use personal data. In general terms, that means:
           </p>
@@ -385,15 +435,23 @@ function TenantRecords({ guide }: { guide: Guide }) {
             <li>Do not keep it for longer than you need to.</li>
           </ul>
           <p>
-            The Information Commissioner's Office (ICO) publishes guidance for small organisations and landlords. Check the ICO website and GOV.UK for the current rules, or speak to a qualified adviser. This page is general information, not legal advice.
+            <ExternalLink href={OFFICIAL_SOURCES.dataProtection}>GOV.UK's data protection overview</ExternalLink>
+            {' '}says the UK GDPR and the Data Protection Act 2018 govern how organisations use personal information. The Information Commissioner's Office also publishes guidance for organisations. Check those sources, or speak to a qualified adviser. This page is general information, not legal advice.
           </p>
         </Section>
-        <Section heading="Documents and checks before a tenancy">
+        <Section heading="Which checks should landlords record before a tenancy?">
           <p>
-            Depending on where your property is and the type of tenancy, you may need to carry out certain checks and give tenants certain documents, and the rules on deposits vary too. In England, for example, there are rules on Right to Rent checks and on protecting deposits for many tenancies. The rules differ across England, Scotland, Wales and Northern Ireland, so check GOV.UK or the relevant devolved government website for the up-to-date position.
+            Depending on where your property is and the type of tenancy, you may need to carry out certain checks and give tenants certain documents, and the rules on deposits vary too. In England,{' '}
+            <ExternalLink href={OFFICIAL_SOURCES.rightToRent}>GOV.UK's Right to Rent check</ExternalLink>
+            {' '}says you must check that a tenant or lodger aged 18 or over can legally rent a residential property before the tenancy starts. The step-by-step document check is in the{' '}
+            <ExternalLink href={OFFICIAL_SOURCES.rightToRentGuide}>Right to Rent user guide</ExternalLink>
+            . Deposit protection for many tenancies in England and Wales is described on{' '}
+            <ExternalLink href={OFFICIAL_SOURCES.deposits}>GOV.UK's deposit protection page</ExternalLink>
+            . The rules differ across England, Scotland, Wales and Northern Ireland, so read the page for the property's location. A practical walkthrough of the notes themselves is in{' '}
+            <a className={textLink} href="/guides/how-to-reference-a-tenant">how to reference a tenant</a>.
           </p>
         </Section>
-        <Section heading="A simple tenant record template">
+        <Section heading="What does a simple tenant record template include?">
           <DataTable
             headers={['Field', 'Entry']}
             rows={[
@@ -408,13 +466,13 @@ function TenantRecords({ guide }: { guide: Guide }) {
             ]}
           />
         </Section>
-        <Section heading="Keeping tenant records in LushLands">
+        <Section heading="How do you keep tenant records in LushLands?">
           <p>
             LushLands Management lets you attach people to a property, including their name, email, phone and lease dates, and income if you choose to record it. Each tenant sits alongside the property's details, maintenance requests and rent records, so the history of each tenancy is in one place. Tenants do not sign in to see your portfolio, and your dashboard is private to your account. LushLands does not register you as a landlord or obtain local licences for you, and you remain responsible for the rules that apply to the information you store.
           </p>
           <p>Tenant, property, maintenance and payment records are on the free plan.</p>
         </Section>
-        <Section heading="Tenant records checklist">
+        <Section heading="What belongs on a tenant records checklist?">
           <Checklist
             items={[
               'One record per tenancy, linked to the property',
@@ -441,7 +499,7 @@ function LettingAgents({ guide }: { guide: Guide }) {
         intro="Letting agents and property managers juggle many properties, landlords and tenants at once. Without a clear system, details get lost between spreadsheets, inboxes and phone notes. Good property management software brings it together so you can see the state of every property, respond to repairs quickly and keep accurate records of rent. This guide covers what letting agents need from a system and how to set one up."
       />
       <div className="mt-8 space-y-8">
-        <Section heading="The challenges letting agents face">
+        <Section heading="What challenges do letting agents face?">
           <ul className="list-disc list-inside space-y-2">
             <Point lead="Volume." text="Many properties, each with its own owner, tenants, rent schedule and repairs." />
             <Point lead="Communication." text="Landlords want updates, tenants want repairs done and contractors need instructions." />
@@ -450,7 +508,7 @@ function LettingAgents({ guide }: { guide: Guide }) {
             <Point lead="Visibility." text="Knowing at a glance which properties are let, which are empty and which have work under way." />
           </ul>
         </Section>
-        <Section heading="What to look for in property management software">
+        <Section heading="What should letting agents look for in property management software?">
           <DataTable
             headers={['Need', 'What to look for']}
             rows={[
@@ -464,7 +522,7 @@ function LettingAgents({ guide }: { guide: Guide }) {
           />
         </Section>
         <Steps guide={guide} />
-        <Section heading="A weekly review for property managers">
+        <Section heading="What should a weekly property management review cover?">
           <DataTable
             headers={['Check', 'Question to ask']}
             rows={[
@@ -476,12 +534,16 @@ function LettingAgents({ guide }: { guide: Guide }) {
             ]}
           />
         </Section>
-        <Section heading="Staying on top of the rules">
+        <Section heading="Which rules should letting agents check?">
           <p>
-            Letting agents in the UK work within a range of rules covering tenancies, deposits, property safety, client money and data protection, and some agents need to belong to schemes such as a property redress scheme. The detail varies between England, Scotland, Wales and Northern Ireland and changes over time. Check GOV.UK, the relevant devolved government website and your professional body for the current position, and take qualified advice where you need it. Software can help you keep records, but it does not make legal decisions for you. This page is general information, not legal advice.
+            Letting agents in the UK work within a range of rules covering tenancies, deposits, property safety, client money and data protection.{' '}
+            <ExternalLink href={OFFICIAL_SOURCES.redressSchemes}>GOV.UK's redress scheme page</ExternalLink>
+            {' '}says you must join a scheme if you are an estate agent dealing with residential property in the UK, or a letting agent or property manager in England or Wales. It names The Property Ombudsman Limited and the Property Redress Scheme, and says you may be fined up to £5,000 if you do not join.{' '}
+            <ExternalLink href={OFFICIAL_SOURCES.rentingOut}>Renting out your property</ExternalLink>
+            {' '}covers landlord responsibilities that still sit with the owner. The detail varies between England, Scotland, Wales and Northern Ireland and changes over time. Check GOV.UK, the relevant devolved government website and your professional body, and take qualified advice where you need it. Software can help you keep records, but it does not make legal decisions for you. This page is general information, not legal advice.
           </p>
         </Section>
-        <Section heading="Using LushLands as a letting agent">
+        <Section heading="Can letting agents use LushLands?">
           <p>
             LushLands Management is property management software for landlords, owners, letting agents and property managers. It is not tied to a single country, so you can use it for properties in more than one place. You can:
           </p>
@@ -495,7 +557,7 @@ function LettingAgents({ guide }: { guide: Guide }) {
             Your dashboard is private to your account. The property, tenant, maintenance and payment records are on the free plan. LushLands does not register you as an agent, obtain licences for you or give legal advice.
           </p>
         </Section>
-        <Section heading="Letting agent setup checklist">
+        <Section heading="What belongs on a letting agent setup checklist?">
           <Checklist
             items={[
               'Standard fields agreed for every property',
@@ -515,14 +577,6 @@ function LettingAgents({ guide }: { guide: Guide }) {
   );
 }
 
-function ExternalLink({ href, children }: { href: string; children: ReactNode }) {
-  return (
-    <a href={href} className={textLink} target="_blank" rel="noopener">
-      {children}
-    </a>
-  );
-}
-
 function LandlordRegister({ guide }: { guide: Guide }) {
   return (
     <GuideFrame guide={guide}>
@@ -535,7 +589,7 @@ function LandlordRegister({ guide }: { guide: Guide }) {
       </p>
       <GuideAds slot={1} />
       <div className="mt-8 space-y-8">
-        <Section heading="What the register is">
+        <Section heading="What is England's private landlord register?">
           {/* COPY: what the register is */}
           <p>
             GOV.UK describes the service as the way private landlords register themselves and each privately let property in England. The Ministry of Housing, Communities and Local Government operates it. You register with GOV.UK One Login, and you can verify your identity. If you do not have digital access, GOV.UK says you can use a paper application.
@@ -548,7 +602,7 @@ function LandlordRegister({ guide }: { guide: Guide }) {
             . Read that page before you act. Dates, fees and duties can change, and this summary is not a decision about your own letting.
           </p>
         </Section>
-        <Section heading="Who must register">
+        <Section heading="Who must register a rental property in England?">
           {/* COPY: who must register */}
           <p>
             GOV.UK says you must register if you are a private landlord renting out a property in England that is currently occupied by tenants on an assured or regulated tenancy. Organisations that act as private landlords are included. During the rollout, from 15 December 2026 to 14 November 2027, you register properties that are let, or that become let in that period. GOV.UK says unoccupied properties will have to be registered later, before they are marketed or advertised.
@@ -560,7 +614,7 @@ function LandlordRegister({ guide }: { guide: Guide }) {
             <Point lead="Letting and managing agents" text="can be asked to add tenancy and safety information after the property has a registration number. GOV.UK says the landlord must start the registration and remains responsible for completing the record." />
           </ul>
         </Section>
-        <Section heading="When each region opens">
+        <Section heading="When does each region open for landlord registration?">
           {/* COPY: regional rollout */}
           <p>
             GOV.UK is opening the service by region. Each region has a registration period of about three months. The end date is before midnight. The date follows the property's location, not the address where you live. You can register a property before its region's start date, including properties in more than one region at the same time, as long as none is registered after its end date.
@@ -586,7 +640,7 @@ function LandlordRegister({ guide }: { guide: Guide }) {
             Use the property postcode to find the council, then the region. GOV.UK links a list of regions and their local councils from the landlord guidance.
           </p>
         </Section>
-        <Section heading="The £65 fee">
+        <Section heading="Is the landlord register fee £65?">
           {/* COPY: fee */}
           <p>
             GOV.UK states an annual service fee of £65 per property. The fee is not subject to VAT. You pay it when you register each property, and then annually to keep the property on the service. You are not charged for the landlord registration itself, or for updates to a landlord or property record. GOV.UK says the fee is tax-deductible and points landlords to HMRC guidance for their return.
@@ -595,7 +649,7 @@ function LandlordRegister({ guide }: { guide: Guide }) {
             During the rollout the amount you pay at registration is adjusted, so that days before 15 November 2027 are not charged. The £65 figure is the annual fee, not necessarily the first payment. GOV.UK's worked example for a property registered on 15 December 2026 is £5.34. A later example, for 25 June 2027, is £39.60. The service rounds the result down to the penny. Renewal for every property you register falls on the anniversary of the first property you registered.
           </p>
         </Section>
-        <Section heading="Documents to have ready">
+        <Section heading="Which documents should landlords have ready?">
           {/* COPY: documents */}
           <p>To register a property, GOV.UK says you will have to provide:</p>
           <ul className="list-disc list-inside space-y-2">
@@ -616,13 +670,13 @@ function LandlordRegister({ guide }: { guide: Guide }) {
           </p>
         </Section>
         <Steps guide={guide} />
-        <Section heading="Penalties described on GOV.UK">
+        <Section heading="What penalties does GOV.UK describe?">
           {/* COPY: penalties */}
           <p>
             GOV.UK says you may be subject to penalties of up to £7,000 for failing to register yourself and your property, and penalties of up to £40,000 for knowingly or recklessly providing false or misleading information, or for continuing or repeated breaches of certain requirements. A local authority may enforce the rules. From 15 December 2026, tenants may be able to apply for a rent repayment order in some of those cases, and only once the registration period for the property's area has opened. Those applications are reviewed by the First-tier Tribunal. This is a summary of the published guidance, not advice on a penalty.
           </p>
         </Section>
-        <Section heading="How LushLands can hold the records">
+        <Section heading="How can LushLands hold landlord register records?">
           {/* COPY: LushLands records */}
           <p>
             LushLands Management is property management software for landlords, letting agents and property managers. You can save each property, attach the owner or tenant, record rent and follow maintenance in the same account. That is a practical place to keep the address, occupancy, rent and repair notes you will look up when you complete the GOV.UK service, next to your{' '}
@@ -639,7 +693,7 @@ function LandlordRegister({ guide }: { guide: Guide }) {
           </p>
         </Section>
         <RegisterPrepCard />
-        <Section heading="Registration checklist">
+        <Section heading="What belongs on a registration checklist?">
           {/* COPY: checklist */}
           <Checklist
             items={[
@@ -653,6 +707,109 @@ function LandlordRegister({ guide }: { guide: Guide }) {
               'A reminder set for 28-day updates and for the annual renewal',
             ]}
           />
+        </Section>
+        <Faqs guide={guide} />
+      </div>
+      <GuideAds slot={2} />
+    </GuideFrame>
+  );
+}
+
+function TenantReferencing({ guide }: { guide: Guide }) {
+  return (
+    <GuideFrame guide={guide}>
+      <IntroAndButton
+        button={guide.button}
+        intro="Referencing is the set of notes you keep before you offer a tenancy: who the applicant is, how they will pay the rent, and what a previous landlord said. It is not a credit score, and it is not a decision the law makes for you. This guide covers the records to keep and the England Right to Rent check GOV.UK describes. Rules in other countries are different."
+      />
+      <div className="mt-8 space-y-8">
+        <Section heading="What should a landlord record when referencing a tenant?">
+          <DataTable
+            headers={['Record', 'What to write']}
+            rows={[
+              ['Identity', 'Full name and the document you saw, with the date'],
+              ['Contact', 'Phone, email and current address'],
+              ['Income', 'Source, amount stated, and which document you looked at'],
+              ['Previous tenancy', 'Address, dates, rent, and what the previous landlord said'],
+              ['Right to rent', 'In England, that you followed the GOV.UK check for each adult'],
+              ['Decision', 'Whether you offered the tenancy, and the reason in plain language'],
+            ]}
+          />
+        </Section>
+        <Section heading="How do you check the right to rent in England?">
+          <p>
+            <ExternalLink href={OFFICIAL_SOURCES.rightToRent}>GOV.UK's Right to Rent page</ExternalLink>
+            {' '}says you must check that a tenant or lodger can legally rent a residential property in England. Before a new tenancy starts, check every occupant aged 18 or over, including people who are not named on the agreement. The document steps are in the{' '}
+            <ExternalLink href={OFFICIAL_SOURCES.rightToRentGuide}>Right to Rent user guide</ExternalLink>
+            . The same duty is not described there for Scotland, Wales or Northern Ireland. Follow the official guidance for the country where the property is.
+          </p>
+        </Section>
+        <Steps guide={guide} />
+        <Section heading="How should landlords store referencing information?">
+          <p>
+            Keep the notes with that tenancy, not in a shared inbox. Limit who can open them.{' '}
+            <ExternalLink href={OFFICIAL_SOURCES.dataProtection}>GOV.UK's data protection overview</ExternalLink>
+            {' '}says the UK GDPR and the Data Protection Act 2018 govern how organisations use personal information, unless an exemption applies. Collect only what you need for the decision, keep it accurate, and do not keep identity documents for longer than you need. This page is general information, not legal advice.
+          </p>
+        </Section>
+        <Section heading="Can LushLands reference a tenant for you?">
+          <p>
+            No. LushLands Management can store the name, email, phone, lease dates and notes you type, next to the property. It does not contact a credit reference agency, complete a Right to Rent check, or decide who you should house. A screening suggestion elsewhere in the product, if you use one, is not a background check. The records themselves sit with your{' '}
+            <a className={textLink} href="/guides/tenant-records">tenant records</a>.
+          </p>
+        </Section>
+        <Faqs guide={guide} />
+      </div>
+      <GuideAds slot={2} />
+    </GuideFrame>
+  );
+}
+
+function EndOfTenancy({ guide }: { guide: Guide }) {
+  return (
+    <GuideFrame guide={guide}>
+      <IntroAndButton
+        button={guide.button}
+        intro="The end of a tenancy is easier when the check-out matches the notes you made at the start. A short checklist covers the inventory, the meters, the keys and any deposit you and the tenant agree. This guide is the record-keeping version of that visit. Deposit law depends on the country and the tenancy, so the figures below are what GOV.UK currently publishes, not advice on your case."
+      />
+      <div className="mt-8 space-y-8">
+        <Section heading="What should an end of tenancy checklist include?">
+          <DataTable
+            headers={['Item', 'What to record']}
+            rows={[
+              ['Date', 'When you inspected, and who was there'],
+              ['Inventory', 'Differences from the check-in report, beyond fair wear'],
+              ['Photos', 'Dated check-out photos beside the check-in photos'],
+              ['Meters', 'Gas, electricity and water readings'],
+              ['Keys', 'How many keys and fobs were returned'],
+              ['Deposit', 'The amount agreed, or that you do not agree'],
+            ]}
+          />
+        </Section>
+        <Section heading="What does GOV.UK say about a tenancy deposit?">
+          <p>
+            <ExternalLink href={OFFICIAL_SOURCES.deposits}>GOV.UK's deposit protection page for landlords</ExternalLink>
+            {' '}says you must place a deposit in a tenancy deposit scheme if you rent out a home on an assured shorthold tenancy that started after 6 April 2007. You, or your agent, must do that within 30 days of getting the money. For a property in England or Wales the page names the Deposit Protection Service, MyDeposits and the Tenancy Deposit Scheme. It says the deposit must be returned within 10 days of you and the tenant agreeing how much they will get back. If you disagree, the scheme holds the money until the dispute is settled.
+          </p>
+          <p>
+            The same page says the rules about private renting are changing, and that Scotland and Northern Ireland have separate schemes. Tenancy types are described in{' '}
+            <ExternalLink href={OFFICIAL_SOURCES.rentingOut}>Renting out your property</ExternalLink>
+            . Read both pages before you rely on a deadline. This is general information, not legal advice. The practical notes for the tenancy itself are in{' '}
+            <a className={textLink} href="/guides/tenant-records">how to keep tenant records</a>
+            {' '}and the rent history is in{' '}
+            <a className={textLink} href="/guides/track-rent-payments">how to track rent payments</a>.
+          </p>
+        </Section>
+        <Steps guide={guide} />
+        <Section heading="How should landlords record the check-out?">
+          <p>
+            Write the comparison while you are in the property, not from memory the next week. Keep the check-in inventory in the same file. If you agree a deduction, name the item, the reason and the amount. If you do not agree, write that down and follow the scheme that holds the deposit.
+          </p>
+        </Section>
+        <Section heading="Can LushLands end a tenancy or return a deposit?">
+          <p>
+            No. LushLands can hold the property, tenant, rent and maintenance notes you look at during the check-out. It does not hold the deposit, calculate a deduction, submit a dispute, or serve notice. You remain responsible for the rules that apply where the property is.
+          </p>
         </Section>
         <Faqs guide={guide} />
       </div>

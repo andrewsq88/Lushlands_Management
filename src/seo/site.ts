@@ -7,3 +7,11 @@ export const LOGO_FILE = 'possible-property-hub-logo.png';
 export const LOGO_PATH = `/${LOGO_FILE}`;
 
 export const OG_IMAGE = `${SITE_ORIGIN}${LOGO_PATH}`;
+
+/**
+ * Small header file. The full illustration stays on og:image.
+ * Intrinsic size of public/logo-mark.png.
+ */
+export const LOGO_MARK_PATH = '/logo-mark.png';
+export const LOGO_MARK_WIDTH = 160;
+export const LOGO_MARK_HEIGHT = 151;

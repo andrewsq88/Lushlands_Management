@@ -11,6 +11,8 @@ export const PUBLIC_PATHS = [
   '/guides/tenant-records',
   '/guides/property-management-for-letting-agents',
   '/guides/landlord-register-england',
+  '/guides/how-to-reference-a-tenant',
+  '/guides/end-of-tenancy-checklist',
 ] as const;
 
 export type PublicPath = (typeof PUBLIC_PATHS)[number];

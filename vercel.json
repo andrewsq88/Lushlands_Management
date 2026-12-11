@@ -13,6 +13,8 @@
     { "source": "/guides/tenant-records/", "destination": "/guides/tenant-records", "permanent": true },
     { "source": "/guides/property-management-for-letting-agents/", "destination": "/guides/property-management-for-letting-agents", "permanent": true },
     { "source": "/guides/landlord-register-england/", "destination": "/guides/landlord-register-england", "permanent": true },
+    { "source": "/guides/how-to-reference-a-tenant/", "destination": "/guides/how-to-reference-a-tenant", "permanent": true },
+    { "source": "/guides/end-of-tenancy-checklist/", "destination": "/guides/end-of-tenancy-checklist", "permanent": true },
     { "source": "/Possible Property Hub Logo.png", "destination": "/possible-property-hub-logo.png", "permanent": true }
   ],
   "rewrites": [
@@ -91,6 +93,24 @@
         {
           "key": "Content-Type",
           "value": "text/plain; charset=utf-8"
+        }
+      ]
+    },
+    {
+      "source": "/(auth|login|signup|checkout|properties|tenants|maintenance|payments|financing|down-payment|subscription)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        }
+      ]
+    },
+    {
+      "source": "/spa.html",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
         }
       ]
     },

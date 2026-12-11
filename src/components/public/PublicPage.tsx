@@ -3,7 +3,7 @@ import { AdsterraRectangle } from '../AdsterraBanner';
 import { AdsterraNative } from '../AdsterraNative';
 import { CookieBanner, CookieSettingsButton } from '../CookieBanner';
 import { ADS_ENABLED } from '../../lib/adsConfig';
-import { LOGO_PATH } from '../../seo/site';
+import { LOGO_MARK_HEIGHT, LOGO_MARK_PATH, LOGO_MARK_WIDTH } from '../../seo/site';
 import { GuideArticle } from './guidePages';
 import { DisclaimerPage, FaqPage, PrivacyPage, TermsPage } from './legalPages';
 import { RegisterPrepCard } from './RegisterPrepCard';
@@ -24,8 +24,11 @@ export function PublicPage({ path, signedIn }: { path: string; signedIn: boolean
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
           <div className="flex items-center min-w-0">
             <img
-              src={LOGO_PATH}
+              src={LOGO_MARK_PATH}
               alt="LushLands Management Logo"
+              width={LOGO_MARK_WIDTH}
+              height={LOGO_MARK_HEIGHT}
+              decoding="async"
               className="h-10 w-10 object-contain flex-shrink-0"
             />
             <span className="ml-3 text-xl font-bold text-transparent bg-gradient-to-r from-cyan-500 to-blue-600 bg-clip-text whitespace-nowrap">
@@ -118,7 +121,7 @@ function PageBody({ path, signedIn }: { path: string; signedIn: boolean }) {
   if (path === '/terms') return <TermsPage />;
   if (path === '/privacy') return <PrivacyPage />;
   if (path === '/disclaimer') return <DisclaimerPage />;
-  if (path === '/faq') return <FaqPage />;
+  if (path === '/faq') return <FaqWithGuides />;
   if (path.startsWith('/guides/')) return <GuideArticle path={path} />;
   return <HomeBody signedIn={signedIn} />;
 }
@@ -128,7 +131,7 @@ function HomeBody({ signedIn }: { signedIn: boolean }) {
     <>
       <section className="bg-white rounded-xl shadow-sm border border-gray-200 p-8">
         <h1 className="text-3xl font-bold text-gray-900 font-playfair">
-          Property management for landlords and tenants
+          Property management software for landlords and property managers
         </h1>
         <p className="mt-3 text-gray-600 max-w-3xl">
           LushLands Management is property management software for landlords and property managers in any country.
@@ -147,7 +150,7 @@ function HomeBody({ signedIn }: { signedIn: boolean }) {
       <PremiumCta signedIn={signedIn} />
 
       <section className="mt-8 bg-white rounded-xl shadow-sm border border-gray-200 p-8">
-        <h2 className="text-2xl font-semibold text-gray-900">Who it is for</h2>
+        <h2 className="text-2xl font-semibold text-gray-900">Who is this property management software for?</h2>
         <p className="mt-3 text-gray-600 max-w-3xl">
           Landlords and owners who look after their own rentals, letting agents, and property managers.
           That includes people whose homes are in a different country from where they live, and people with
@@ -184,7 +187,7 @@ function HomeBody({ signedIn }: { signedIn: boolean }) {
       </section>
 
       <section className="mt-8 bg-white rounded-xl shadow-sm border border-gray-200 p-8">
-        <h2 className="text-2xl font-semibold text-gray-900">How an account works</h2>
+        <h2 className="text-2xl font-semibold text-gray-900">How does a LushLands account work?</h2>
         <ol className="mt-4 space-y-3 text-gray-600 list-decimal list-inside">
           <li>Create an account or sign in with the email you already use for LushLands.</li>
           <li>Add properties, then attach tenants, maintenance, and payment records to them.</li>
@@ -231,7 +234,7 @@ function WelcomeBody({ signedIn }: { signedIn: boolean }) {
       <PremiumCta signedIn={signedIn} />
 
       <section className="mt-8 bg-white rounded-xl shadow-sm border border-gray-200 p-8">
-        <h2 className="text-2xl font-semibold text-gray-900">Who it is for</h2>
+        <h2 className="text-2xl font-semibold text-gray-900">Who is LushLands for?</h2>
         <ul className="mt-4 space-y-3 text-gray-600 list-disc list-inside max-w-3xl">
           <li>A landlord or owner keeping their own tenant, repair, and rent records.</li>
           <li>A letting agent or property manager looking after more than one property.</li>
@@ -245,7 +248,7 @@ function WelcomeBody({ signedIn }: { signedIn: boolean }) {
       </section>
 
       <section className="mt-8 bg-white rounded-xl shadow-sm border border-gray-200 p-8">
-        <h2 className="text-2xl font-semibold text-gray-900">For landlords in any country</h2>
+        <h2 className="text-2xl font-semibold text-gray-900">Can landlords use it in any country?</h2>
         <p className="mt-3 text-gray-600 max-w-3xl">
           Housing, deposits, notice periods, fair-housing rules, tax, and privacy law differ by country,
           state, and city. LushLands does not ship those rules inside the product and it does not update
@@ -260,7 +263,7 @@ function WelcomeBody({ signedIn }: { signedIn: boolean }) {
       </section>
 
       <section className="mt-8 bg-white rounded-xl shadow-sm border border-gray-200 p-8">
-        <h2 className="text-2xl font-semibold text-gray-900">Core features</h2>
+        <h2 className="text-2xl font-semibold text-gray-900">What can landlords record?</h2>
         <div className="mt-4 space-y-6 text-gray-600 max-w-3xl">
           <div>
             <h3 className="text-lg font-semibold text-gray-900">Properties</h3>
@@ -306,7 +309,7 @@ function WelcomeBody({ signedIn }: { signedIn: boolean }) {
       </section>
 
       <section className="mt-8 bg-white rounded-xl shadow-sm border border-gray-200 p-8">
-        <h2 className="text-2xl font-semibold text-gray-900">Free plan and Premium</h2>
+        <h2 className="text-2xl font-semibold text-gray-900">What do the free plan and Premium include?</h2>
         <p className="mt-3 text-gray-600 max-w-3xl">
           The free plan includes up to 5 properties, along with tenant, maintenance, and payment records and the
           monthly audio and video allowance above. Premium is 15 US dollars a month, billed by Stripe. It has
@@ -321,6 +324,32 @@ function WelcomeBody({ signedIn }: { signedIn: boolean }) {
       </section>
 
       <LandlordGuides />
+    </>
+  );
+}
+
+function FaqWithGuides() {
+  return (
+    <>
+      <FaqPage />
+      <section className="mt-8 bg-white rounded-xl shadow-sm border border-gray-200 p-8">
+        <h2 className="text-2xl font-semibold text-gray-900">Which landlord guides should I read?</h2>
+        <p className="mt-3 text-gray-600 max-w-3xl">
+          These guides explain the records landlords and property managers keep. They are general
+          information, not legal advice.
+        </p>
+        <ul className="mt-4 space-y-3 text-gray-600 list-disc list-inside max-w-3xl">
+          {GUIDES.map((guide) => (
+            <li key={guide.path}>
+              <a className={textLink} href={guide.path}>{guide.title}</a>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-4 text-gray-600">
+          The <a className={textLink} href="/">homepage</a> summarises the software, and the{' '}
+          <a className={textLink} href="/welcome">welcome page</a> explains who it is for.
+        </p>
+      </section>
     </>
   );
 }

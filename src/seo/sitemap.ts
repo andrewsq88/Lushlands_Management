@@ -12,9 +12,11 @@ import { SITEMAP_LASTMOD_FALLBACK } from './sitemapLastmod';
 const AI_CRAWLERS = [
   'GPTBot',
   'OAI-SearchBot',
-  'ClaudeBot',
+  'ChatGPT-User',
   'PerplexityBot',
+  'ClaudeBot',
   'Google-Extended',
+  'Bingbot',
 ] as const;
 
 const AI_ALLOW_PATHS = [...PUBLIC_PATHS, '/llms.txt'] as const;
@@ -78,14 +80,16 @@ export function buildRobotsTxt(): string {
 # /, /welcome, /faq, /terms, /privacy, /disclaimer,
 # /guides/track-rent-payments, /guides/maintenance-log-template,
 # /guides/tenant-records, /guides/property-management-for-letting-agents,
-# /guides/landlord-register-england.
+# /guides/landlord-register-england, /guides/how-to-reference-a-tenant,
+# /guides/end-of-tenancy-checklist.
 # The signed-in dashboard uses /, which is also the public homepage, so / stays allowed.
 # Disallow auth, payment, checkout, and private dashboard routes.
 # There is no /dashboard or /sign-in path.
 # Sign-in is /auth, /login, and /signup. Stripe checkout returns to /payments.
 # /checkout is disallowed so a checkout path is not crawled. /spa.html is the app shell.
-# GPTBot, OAI-SearchBot, ClaudeBot, PerplexityBot, and Google-Extended each get
-# explicit Allow entries for the public pages and /llms.txt, and the same Disallow list.
+# GPTBot, OAI-SearchBot, ChatGPT-User, PerplexityBot, ClaudeBot, Google-Extended
+# and Bingbot each get explicit Allow entries for the public pages and /llms.txt,
+# and the same Disallow list. A named group does not inherit User-agent: *.
 
 ${aiGroups}
 

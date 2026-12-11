@@ -1,6 +1,5 @@
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
-import App from './App.tsx';
 import { PublicShell } from './PublicShell.tsx';
 import { PUBLIC_PATH_SET } from './seo/publicPaths';
 import './index.css';
@@ -42,9 +41,12 @@ if (hydratePublic) {
     </StrictMode>,
   );
 } else {
-  createRoot(rootEl).render(
-    <StrictMode>
-      <App assumeSignedIn={storedSession && path === '/'} />
-    </StrictMode>,
-  );
+  // Sign-in, payments and the dashboard stay out of the public page chunk.
+  void import('./App.tsx').then(({ default: App }) => {
+    createRoot(rootEl).render(
+      <StrictMode>
+        <App assumeSignedIn={storedSession && path === '/'} />
+      </StrictMode>,
+    );
+  });
 }

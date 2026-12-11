@@ -28,8 +28,8 @@ export interface Guide {
   faqs: readonly GuideFaq[];
   /** ISO date this guide was published. Defaults to GUIDE_PUBLISHED. */
   datePublished?: string;
-  /** ISO date the guide copy last changed. Written to Article JSON-LD as dateModified. */
-  dateModified?: string;
+  /** ISO date shown as "Last updated" and written to Article JSON-LD. */
+  dateModified: string;
 }
 
 export function stepSentence(step: GuideStep): string {
@@ -46,7 +46,8 @@ export const GUIDES = [
     shortAnswer:
       'To track rent payments as a landlord, list every tenancy with its rent and due dates, record each payment in one place, check your bank on a fixed day, mark each payment as paid, part paid or outstanding straight away, follow up missed rent politely and review every property\'s payment history monthly.',
     button: 'Start tracking rent',
-    stepsHeading: 'How to set up a rent tracking system',
+    dateModified: '2026-12-11',
+    stepsHeading: 'How do you set up a rent tracking system?',
     steps: [
       {
         name: 'List every property and tenancy.',
@@ -116,7 +117,8 @@ export const GUIDES = [
     shortAnswer:
       'A rental property maintenance log is a single dated record of every repair: what was reported, when, by whom, its priority, what action was taken, who did the work and when it was completed. Log each request straight away, set a priority, update it as work progresses and close it once the tenant confirms the fix.',
     button: 'Start my maintenance log',
-    stepsHeading: 'A simple maintenance process',
+    dateModified: '2026-12-11',
+    stepsHeading: 'How do you run a simple maintenance process?',
     steps: [
       {
         name: 'Make reporting easy.',
@@ -180,7 +182,8 @@ export const GUIDES = [
     shortAnswer:
       'Good tenant records hold each tenant\'s contact details, tenancy dates, rent, deposit details, key documents, payments, repairs and important correspondence, linked to the property. Keep one record per tenancy in a single secure place, log conversations with dates, set reminders for key dates and only keep personal data you have a proper reason to hold.',
     button: 'Organise my tenant records',
-    stepsHeading: 'How to organise tenant records',
+    dateModified: '2026-12-11',
+    stepsHeading: 'How should landlords organise tenant records?',
     steps: [
       {
         name: 'Create one record per tenancy.',
@@ -244,7 +247,8 @@ export const GUIDES = [
     shortAnswer:
       'Letting agents need one system that shows every property\'s status, links owners and tenants to each home, logs maintenance with priorities and records rent and charges. Set standard fields for every property, bring in open repairs, start rent records from a clear date and hold a weekly review of vacancies, repairs and late payments.',
     button: 'Try LushLands',
-    stepsHeading: 'Setting up a system for your agency',
+    dateModified: '2026-12-11',
+    stepsHeading: 'How do you set up a system for a letting agency?',
     steps: [
       {
         name: 'Agree a standard way to record properties.',
@@ -308,11 +312,11 @@ export const GUIDES = [
       "What England's private landlord register is, who must register, the GOV.UK regional dates, the £65 fee and documents to prepare.",
     h1: 'The private landlord register in England',
     shortAnswer:
-      'If you privately let a home in England on an assured or regulated tenancy, GOV.UK says you must register yourself and each occupied property on the Register your rental property service. The West Midlands opens on 15 December 2026 and that period ends before midnight on 14 March 2027. The East of England opens on 15 January 2027 and that period ends before midnight on 14 April 2027. The annual fee is £65 per property, and the first payment is adjusted during the rollout. This is general information, not legal advice.',
+      'GOV.UK says a private landlord letting a home in England on an assured or regulated tenancy must register themselves and each occupied property. The West Midlands period opens on 15 December 2026. The annual fee is £65 per property, and the first payment is adjusted during the rollout. This is general information, not legal advice.',
     button: 'Keep my landlord records',
-    stepsHeading: 'How to prepare for registration',
+    stepsHeading: 'How should landlords prepare for registration?',
     datePublished: '2026-12-09',
-    dateModified: '2026-12-09',
+    dateModified: '2026-12-11',
     steps: [
       {
         name: 'Confirm the tenancy is in scope.',
@@ -373,6 +377,150 @@ export const GUIDES = [
       },
     ],
   },
+  {
+    path: '/guides/how-to-reference-a-tenant',
+    title: 'How to Reference a Tenant as a Landlord',
+    description:
+      'What landlords should record when referencing a tenant: identity, income, previous landlord, and the England Right to Rent check on GOV.UK.',
+    h1: 'How to reference a tenant',
+    shortAnswer:
+      'To reference a tenant, record their identity, contact details, income evidence and a previous landlord\'s comments before you offer the tenancy. In England, GOV.UK says you must check that every adult has the right to rent before the tenancy starts. Other countries set different checks. This is record-keeping guidance, not a credit check and not legal advice.',
+    button: 'Save my referencing notes',
+    datePublished: '2026-12-11',
+    dateModified: '2026-12-11',
+    stepsHeading: 'How do you reference a tenant before offering a tenancy?',
+    steps: [
+      {
+        name: 'Collect identity and contact details.',
+        detail:
+          'Ask for the full name, a phone number, an email address and the current address. Take copies only of documents you have a proper reason to hold.',
+      },
+      {
+        name: 'Record income evidence.',
+        detail:
+          'Note the employer or source of income, the amount the applicant states, and which document you saw, such as a wage slip. Do not keep a full bank statement if a shorter extract is enough.',
+      },
+      {
+        name: 'Ask the previous landlord.',
+        detail:
+          'Confirm the address, the dates, the rent, and whether there were arrears or serious damage. Record the date of the conversation and who you spoke to.',
+      },
+      {
+        name: 'Complete the checks that apply where the property is.',
+        detail:
+          'In England, GOV.UK says you must check that every adult occupant has the right to rent before the tenancy starts. Other countries have different rules. Follow the official guide for the property\'s location.',
+      },
+      {
+        name: 'Keep only what you need, securely.',
+        detail:
+          'Store the notes with the property record, limit who can open them, and do not keep identity documents for longer than you need.',
+      },
+      {
+        name: 'Record the decision.',
+        detail:
+          'Write down whether you offered the tenancy and the reason, in plain language. A referencing note is not a credit score and it is not a decision about the law.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What should a landlord record when referencing a tenant?',
+        answer:
+          'Record the applicant\'s name and contact details, the income evidence you saw, what a previous landlord said, the date of each check, and your decision. In England, also record that you followed the GOV.UK Right to Rent check. A note in your file is not a credit reference.',
+      },
+      {
+        question: 'Does the Right to Rent check apply outside England?',
+        answer:
+          'GOV.UK\'s Right to Rent guidance applies to residential properties in England. Scotland, Wales, Northern Ireland and countries outside the UK set their own rules. Check the official guidance for the place where the property is before you let it.',
+      },
+      {
+        question: 'How should landlords store referencing documents?',
+        answer:
+          'Keep them with that tenancy, in one system, and limit access to people who need them. In the UK, data protection is governed by the UK GDPR and the Data Protection Act 2018. Collect only what you need, keep it accurate, and do not keep it longer than necessary.',
+      },
+      {
+        question: 'Can a referencing note replace a tenancy agreement?',
+        answer:
+          'No. Referencing helps you decide whether to offer a tenancy. The agreement, the deposit and any documents you must provide are separate steps. This page does not tell you whether a particular applicant must be accepted.',
+      },
+      {
+        question: 'Does LushLands run a tenant credit check?',
+        answer:
+          'No. LushLands can store the name, contact details, lease dates and notes you type. It does not contact a credit reference agency, complete a Right to Rent check, or decide who you should house.',
+      },
+    ],
+  },
+  {
+    path: '/guides/end-of-tenancy-checklist',
+    title: 'End of Tenancy Checklist for Landlords',
+    description:
+      'An end of tenancy checklist for landlords: inventory, meters, keys, and what GOV.UK says about protecting and returning a deposit.',
+    h1: 'End of tenancy checklist for landlords',
+    shortAnswer:
+      'At the end of a tenancy, compare the home with the check-in inventory, record meter readings and keys, and agree any deductions in writing. GOV.UK says an agreed deposit in England or Wales is returned within 10 days. Scotland and Northern Ireland use different schemes, and the rules can change. This is general information, not legal advice.',
+    button: 'Organise my tenancy records',
+    datePublished: '2026-12-11',
+    dateModified: '2026-12-11',
+    stepsHeading: 'How do you check a tenant out of a property?',
+    steps: [
+      {
+        name: 'Book the check-out.',
+        detail:
+          'Walk the property against the inventory from move-in, or on your own if the tenant has already left. Write down the date.',
+      },
+      {
+        name: 'Compare the condition.',
+        detail:
+          'Note damage that is more than fair wear and tear, and keep the check-in photos beside the check-out photos so the comparison is dated.',
+      },
+      {
+        name: 'Read the meters and collect the keys.',
+        detail:
+          'Record the readings, how many keys and fobs came back, and any inventory items that are missing.',
+      },
+      {
+        name: 'Agree deductions in writing.',
+        detail:
+          'List each deduction, the reason and the amount you both accept. If you do not agree, say so in the note and use the deposit scheme\'s dispute process.',
+      },
+      {
+        name: 'Return the agreed deposit.',
+        detail:
+          'GOV.UK\'s deposit protection page says the deposit must be returned within 10 days of you and the tenant agreeing how much they will get back. Scotland and Northern Ireland use different schemes.',
+      },
+      {
+        name: 'Close the tenancy record.',
+        detail:
+          'File the inventory, meter readings and deposit note with the property, and keep only the personal data you still have a reason to hold.',
+      },
+    ],
+    faqs: [
+      {
+        question: 'What should a landlord do at the end of a tenancy?',
+        answer:
+          'Walk through the property against the check-in inventory, record the meters and keys, photograph differences, and write down any agreed deductions. Then follow the deposit scheme that holds the money.',
+      },
+      {
+        question: 'How quickly should a tenancy deposit be returned?',
+        answer:
+          'GOV.UK\'s deposit protection guidance for landlords says the deposit must be returned within 10 days of both sides agreeing the amount. If there is a dispute, the scheme holds the money until it is settled. The same page says private renting rules are changing, so read it before you act.',
+      },
+      {
+        question: 'What if the tenant disagrees with a deduction?',
+        answer:
+          'Record the disagreement and use the dispute process of the scheme that protects the deposit. Do not rely on a figure that was never discussed. This page is not advice on a particular dispute.',
+      },
+      {
+        question: 'Which deposit rules apply outside England and Wales?',
+        answer:
+          'GOV.UK lists the Deposit Protection Service, MyDeposits and the Tenancy Deposit Scheme for properties in England or Wales, and says Scotland and Northern Ireland have separate schemes. Countries outside the UK set their own rules.',
+      },
+      {
+        question: 'Can LushLands return a deposit or end a tenancy?',
+        answer:
+          'No. LushLands can hold the property, tenant, rent and maintenance notes you use at check-out. It does not hold the deposit, submit a dispute, or end the tenancy for you.',
+      },
+    ],
+  },
 ] as const satisfies readonly Guide[];
 
 function assertNoHeldClaims(value: string, label: string): void {
@@ -384,6 +532,26 @@ function assertNoHeldClaims(value: string, label: string): void {
 function assertIsoDate(value: string | undefined, label: string): void {
   if (value !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(value)) {
     throw new Error(`${label} must be YYYY-MM-DD`);
+  }
+}
+
+function wordCount(value: string): number {
+  return value.trim().split(/\s+/).filter(Boolean).length;
+}
+
+/** The date shown on the page and in Article JSON-LD. */
+export function guideUpdated(guide: Guide): string {
+  return guide.dateModified;
+}
+
+for (const guide of GUIDES) {
+  const words = wordCount(guide.shortAnswer);
+  if (words < 40 || words > 60) {
+    throw new Error(`${guide.path} short answer is ${words} words; keep it between 40 and 60`);
+  }
+  assertIsoDate(guide.dateModified, `${guide.path} dateModified`);
+  if ((guide.datePublished ?? GUIDE_PUBLISHED) > guide.dateModified) {
+    throw new Error(`${guide.path} dateModified is earlier than datePublished`);
   }
 }
 
@@ -460,7 +628,7 @@ export function guideJsonLdFor(guide: Guide): string {
         headline: guide.h1,
         description: guide.shortAnswer,
         datePublished: guide.datePublished ?? GUIDE_PUBLISHED,
-        ...(guide.dateModified ? { dateModified: guide.dateModified } : {}),
+        dateModified: guideUpdated(guide),
         url: canonical,
         mainEntityOfPage: { '@type': 'WebPage', '@id': canonical, name: guide.h1, url: canonical },
         image: OG_IMAGE,
