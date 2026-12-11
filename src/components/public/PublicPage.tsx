@@ -203,7 +203,8 @@ function HomeBody({ signedIn }: { signedIn: boolean }) {
         </p>
       </section>
 
-      <LandlordGuides placement="home" />
+      <RegisterPrepCard />
+      <LandlordGuides />
     </>
   );
 }
@@ -319,12 +320,12 @@ function WelcomeBody({ signedIn }: { signedIn: boolean }) {
         </p>
       </section>
 
-      <LandlordGuides placement="welcome" />
+      <LandlordGuides />
     </>
   );
 }
 
-function LandlordGuides({ placement }: { placement: 'home' | 'welcome' }) {
+function LandlordGuides() {
   return (
     <section className="mt-8 bg-white rounded-xl shadow-sm border border-gray-200 p-8">
       <h2 id="landlord-guides" className="text-2xl font-semibold text-gray-900">
@@ -339,7 +340,6 @@ function LandlordGuides({ placement }: { placement: 'home' | 'welcome' }) {
           ))}
         </ul>
       </nav>
-      <RegisterPrepCard placement={placement} />
     </section>
   );
 }

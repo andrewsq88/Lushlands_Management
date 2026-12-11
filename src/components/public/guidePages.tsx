@@ -69,9 +69,6 @@ function GuideFrame({ guide, children }: { guide: Guide; children: ReactNode }) 
         <strong className="text-gray-900">Short answer:</strong> {guide.shortAnswer}
       </p>
       {children}
-      {guide.path !== '/guides/landlord-register-england' && (
-        <RegisterPrepCard placement={guide.path.replace('/guides/', '')} />
-      )}
     </article>
   );
 }
@@ -672,6 +669,7 @@ function LandlordRegister({ guide }: { guide: Guide }) {
             <a href="/auth" className={textLink}>Keep my landlord records</a>
           </p>
         </Section>
+        <RegisterPrepCard />
         <Section heading="Registration checklist">
           {/* COPY: checklist */}
           <Checklist
